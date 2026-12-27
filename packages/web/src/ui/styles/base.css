@@ -1,0 +1,105 @@
+/* The colours and letters of every screen. */
+@font-face { font-family: "Barlow Condensed"; font-weight: 400; src: url("/fonts/BarlowCondensed-Regular.ttf"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 400; font-style: italic; src: url("/fonts/BarlowCondensed-Italic.ttf"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 500; src: url("/fonts/BarlowCondensed-Medium.ttf"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("/fonts/BarlowCondensed-SemiBold.ttf"); }
+@font-face { font-family: "Cinzel"; font-weight: 400 900; src: url("/fonts/Cinzel_wght.ttf"); }
+
+:root {
+  color-scheme: dark;
+  --page: #0b0c0f;
+  --panel: #1d1f23;
+  --panel-light: #303438;
+  --line: #45464a;
+  --text: #e5ddcb;
+  --dim: #aca89e;
+  --accent: #9e1d1f;
+  --danger: #ef8078;
+  --gold: #daad61;
+  --ink: #33343a;
+  /* Same as TIMER_COLORS, but light enough for text on the panel. */
+  --focus: #e0705c;
+  --break: #7cc18b;
+}
+
+* { box-sizing: border-box; }
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--page);
+  color: var(--text);
+  font: 400 18px/1.35 "Barlow Condensed", sans-serif;
+  /* It would draw the -- of a command as one long dash. */
+  font-variant-ligatures: none;
+}
+
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { text-wrap: balance; }
+
+button, select, textarea, input { font: inherit; color: inherit; }
+
+button {
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel-light);
+  cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--dim); }
+button:disabled { opacity: 0.45; cursor: default; }
+button.main { border-color: transparent; background: var(--accent); font-weight: 600; }
+button.main:hover:not(:disabled) { background: #b52a2c; }
+button.quiet { border-color: transparent; background: none; color: var(--dim); }
+button.quiet:hover { color: var(--text); }
+button.link { padding: 0; border: 0; background: none; text-align: left; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+button.link:hover { text-decoration-color: currentColor; }
+
+select, textarea, input {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #14161a;
+}
+select, input { padding: 4px 6px; }
+textarea { width: 100%; padding: 8px 10px; resize: none; line-height: 1.3; }
+
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+a { color: var(--gold); }
+kbd {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--panel);
+  font: 500 0.85em/1.4 "Barlow Condensed", sans-serif;
+  text-align: center;
+}
+
+/* Which hints you get: for a keyboard and mouse, or for fingers. */
+.by-touch { display: none; }
+@media (pointer: coarse) {
+  .by-touch { display: revert; }
+  .with-keys, #screen kbd { display: none; }
+  button { touch-action: manipulation; }
+}
+
+.problem { color: var(--danger); font-weight: 500; }
+.empty { color: var(--dim); }
+
+/* The layers of the room, bottom to top: picture, name tags, board, screens. */
+#office { position: fixed; inset: 0; }
+#office > * { position: absolute !important; inset: 0; }
+#office > canvas { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.label-layer { pointer-events: none; }
+.board-layer { visibility: hidden; opacity: 0; pointer-events: none; transition: opacity 0.3s, visibility 0s 0.3s; }
+.board-layer.is-shown { visibility: visible; opacity: 1; transition: opacity 0.3s 0.15s; }
+.board-layer.is-shown .board-surface { pointer-events: auto; }
+#screen { position: fixed; inset: 0; pointer-events: none; }
+#screen button, #screen a, #screen .panel, #screen .board-archive { pointer-events: auto; }
+
+.notice { position: absolute; inset: 0; display: grid; place-content: center; max-width: 34em; margin: auto; text-align: center; }

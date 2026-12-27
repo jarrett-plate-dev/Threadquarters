@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="office" viewBox="0 0 760 589" width="760" height="589" role="img" aria-label="The office opens, or finds its way back"><style>
+.office { --ink: #1f2126; --dim: #5d626b; --rule: #cfd2d8; --paper: #fbfaf6; --card: #ffffff;
+  --outside: #6d737d; --adapter: #a86a0c; --service: #2563a8; --line: #6b4bb8; --life: #24804a; --screen: #bf4f1a; --you: #b0392f; --shared: #4f5560; --news: #2563a8; --orders: #c4501a;
+  font-family: "Barlow", "Segoe UI", system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { .office { --ink: #ececea; --dim: #a5a9b1; --rule: #43474f; --paper: #17191d; --card: #212429;
+  --outside: #9aa0aa; --adapter: #e0a23a; --service: #6cabea; --line: #ab90ee; --life: #5fc487; --screen: #f08a52; --you: #ee7a6e; --shared: #b3b8c2; --news: #6cabea; --orders: #f08a52; } }
+.office text { fill: var(--ink); }
+.office .dim { fill: var(--dim); }
+.office .mono { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; }
+.office .paper { fill: var(--paper); }
+.office .card { fill: var(--card); stroke: var(--rule); }
+.office .frame { fill: none; stroke: var(--rule); stroke-dasharray: 5 4; }
+.office .rule { stroke: var(--rule); fill: none; }
+.office .outside { fill: var(--outside); }
+.office .adapter { fill: var(--adapter); }
+.office .service { fill: var(--service); }
+.office .line { fill: var(--line); }
+.office .life { fill: var(--life); }
+.office .screen { fill: var(--screen); }
+.office .you { fill: var(--you); }
+.office .shared { fill: var(--shared); }
+.office path.news { stroke: var(--news); fill: none; stroke-width: 1.8; }
+.office polygon.news, .office text.news { fill: var(--news); }
+.office path.orders { stroke: var(--orders); fill: none; stroke-width: 1.8; }
+.office polygon.orders, .office text.orders { fill: var(--orders); }
+</style><rect class="paper" width="760" height="589" rx="8"/><text x="236" y="40" font-size="17" font-weight="650">The office opens, or finds its way back</text>
+<path class="rule" d="M30 100 V575"/>
+<g transform="translate(34 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">T3 Code</text>
+</g>
+<path class="rule" d="M55 100 V575"/>
+<g transform="translate(59 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">T3 adapter</text>
+</g>
+<path class="rule" d="M80 100 V575"/>
+<g transform="translate(84 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">Services</text>
+</g>
+<path class="rule" d="M105 100 V575"/>
+<g transform="translate(109 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">Gateway</text>
+</g>
+<path class="rule" d="M130 100 V575"/>
+<g transform="translate(134 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">Link</text>
+</g>
+<path class="rule" d="M155 100 V575"/>
+<g transform="translate(159 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">Simulation</text>
+</g>
+<path class="rule" d="M180 100 V575"/>
+<g transform="translate(184 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">See and hear</text>
+</g>
+<path class="rule" d="M205 100 V575"/>
+<g transform="translate(209 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">You</text>
+</g>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M80 126 C80 156.5 55 156.5 55 187"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M55 187 C55 225.5 30 225.5 30 264"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M30 264 C30 287.5 80 287.5 80 311"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M80 311 C80 341.5 105 341.5 105 372"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M105 372 C105 410.5 105 410.5 105 449"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M105 449 C105 487.5 155 487.5 155 526"/>
+<circle class="service" cx="80" cy="126" r="9.5"/>
+<text x="80" y="130" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">1</text>
+<text x="236" y="130" font-size="13" class="service" font-weight="650">Roster</text>
+<text x="236" y="146" font-size="13">Starts from the log: everybody as they were last written down.</text>
+<text x="236" y="161" font-size="10.5" class="mono dim">server/src/log/officeLog.ts  lastKnownAgents</text>
+<circle class="adapter" cx="55" cy="187" r="9.5"/>
+<text x="55" y="191" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">2</text>
+<text x="236" y="191" font-size="13" class="adapter" font-weight="650">T3 adapter</text>
+<text x="236" y="207" font-size="13">Opens a line to the T3 Code on every computer you connected, each with its own key.</text>
+<text x="236" y="223" font-size="13">If one drops, it tries again, waiting longer each time.</text>
+<text x="236" y="238" font-size="10.5" class="mono dim">server/src/sources/t3/t3Connection.ts  #keepOpen</text>
+<circle class="outside" cx="30" cy="264" r="9.5"/>
+<text x="30" y="268" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">3</text>
+<text x="236" y="268" font-size="13" class="outside" font-weight="650">T3 Code</text>
+<text x="236" y="284" font-size="13">Sends the complete list of threads.</text>
+<circle class="service" cx="80" cy="311" r="9.5"/>
+<text x="80" y="315" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">4</text>
+<text x="236" y="315" font-size="13" class="service" font-weight="650">Roster</text>
+<text x="236" y="331" font-size="13">Compares the two. Whatever happened in between gets its line in the log after all.</text>
+<text x="236" y="346" font-size="10.5" class="mono dim">server/src/agents/roster.ts  #replace</text>
+<circle class="line" cx="105" cy="372" r="9.5"/>
+<text x="105" y="376" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">5</text>
+<text x="236" y="376" font-size="13" class="line" font-weight="650">Gateway</text>
+<text x="236" y="392" font-size="13">Lets you in, on this PC or signed in to Tailscale as you, and only from the office's</text>
+<text x="236" y="408" font-size="13">own page.</text>
+<text x="236" y="423" font-size="10.5" class="mono dim">server/src/gateway/trust.ts  isFromOfficePage</text>
+<circle class="line" cx="105" cy="449" r="9.5"/>
+<text x="105" y="453" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">6</text>
+<text x="236" y="453" font-size="13" class="line" font-weight="650">Gateway</text>
+<text x="236" y="469" font-size="13">Sends everything at once: agents, cards, cabinet, log, furniture, broken walls, your</text>
+<text x="236" y="485" font-size="13">timer and what you missed.</text>
+<text x="236" y="500" font-size="10.5" class="mono dim">server/src/gateway/officeSocket.ts  welcome</text>
+<circle class="life" cx="155" cy="526" r="9.5"/>
+<text x="155" y="530" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">7</text>
+<text x="236" y="530" font-size="13" class="life" font-weight="650">Simulation</text>
+<text x="236" y="546" font-size="13">Puts everybody at their place. Only later changes are walked.</text>
+<text x="236" y="561" font-size="10.5" class="mono dim">web/src/simulation/officeSimulation.ts  sync</text></svg>

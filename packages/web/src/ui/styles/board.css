@@ -1,0 +1,72 @@
+/* Sizes follow shared/boardLook.ts, so the painted board and this one line up. */
+.board { display: grid; grid-template-columns: repeat(5, 1fr); height: 100%; background: #dcd8cc; color: var(--ink); --line: #b9b4a6; }
+.board-column { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; transition: background 0.15s; }
+.board-column + .board-column::before { content: ""; position: absolute; inset: 20px auto 20px -1px; width: 2px; background: var(--line); }
+.board-column h2 { flex: none; height: 64px; padding: 11px 14px 0; font-size: 30px; font-weight: 600; line-height: 1.35; }
+.board-column h2 span { color: #6c6a66; font-weight: 400; }
+.board-column.is-open { background: rgb(255 255 255 / 0.35); }
+.board-column.is-target { background: rgb(255 255 255 / 0.75); }
+.board-column.is-closed { opacity: 0.45; }
+
+.board-notes { display: grid; flex: 1; grid-template-columns: 156px 156px; grid-auto-rows: 124px; gap: 12px; align-content: start; min-height: 0; padding: 0 14px 14px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #a8a395 transparent; }
+.board-empty { grid-column: 1 / -1; color: #6c6a66; font-size: 21px; }
+
+.note { position: relative; display: flex; flex-direction: column; min-width: 0; box-shadow: 3px 5px 0 rgb(0 0 0 / 0.16); transition: opacity 0.15s; }
+.note.has-team { box-shadow: inset 5px 0 0 var(--team), 3px 5px 0 rgb(0 0 0 / 0.16); }
+.note.is-in-hand { opacity: 0.35; }
+.note.is-unfolded { grid-column: 1 / -1; grid-row: span 2; }
+.note-text { flex: 1; min-height: 0; padding: 8px 10px 0; overflow: hidden; border: 0; border-radius: 0; background: none; font-size: 19px; font-weight: 500; line-height: 21px; text-align: left; overflow-wrap: anywhere; cursor: grab; touch-action: none; user-select: none; display: flex; flex-direction: column; }
+.note.is-unfolded .note-text { overflow-y: auto; white-space: pre-line; }
+.note footer { display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 2px 6px 4px 10px; color: rgb(0 0 0 / 0.68); font-size: 15px; }
+.note time { flex: none; }
+.note-about { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Lies over the end of the line below the note, so it takes no room until you need it. */
+.note select { position: absolute; right: 0; bottom: 0; width: 62px; height: 28px; padding: 0 4px; border: 0; border-radius: 0; background: rgb(0 0 0 / 0.62); color: #fff; font-size: 16px; cursor: pointer; opacity: 0; }
+.note:hover select, .note select:focus-visible { opacity: 1; }
+
+.note-new { border: 2px dashed #a8a395; border-radius: 0; background: none; color: #55534e; font-size: 21px; }
+.note-new:hover { border-color: var(--ink) !important; color: var(--ink); }
+.note-order { padding: 4px 10px 0; font-size: 16px; font-style: italic; }
+.note-form { display: flex; grid-column: 1 / -1; grid-row: span 3; flex-direction: column; gap: 6px; padding: 10px; background: #f0da78; color: var(--ink); box-shadow: 3px 5px 0 rgb(0 0 0 / 0.16); }
+.note-form textarea { flex: 1; min-height: 0; border: 0; background: rgb(255 255 255 / 0.4); color: var(--ink); font-size: 20px; color-scheme: light; }
+.note-form select, .note-form input { min-width: 0; border-color: rgb(0 0 0 / 0.25); background: rgb(255 255 255 / 0.4); color-scheme: light; }
+.note-form-row { display: flex; gap: 6px; }
+.note-form-buttons { flex-wrap: wrap; }
+.note-form-row > select, .note-form-row > input { flex: 1 1 50%; }
+.note-form-hint { font-size: 17px; }
+.note-form button { padding: 4px 9px; white-space: nowrap; border-color: rgb(0 0 0 / 0.25); background: rgb(255 255 255 / 0.4); color: var(--ink); }
+.note-form button.main { background: var(--ink); color: #fff; }
+.note-form .talk-button.is-on { border-color: var(--accent); background: rgb(255 255 255 / 0.7); color: var(--accent); }
+.note-form button.quiet { padding: 4px; background: none; border-color: transparent; }
+.note-form .problem { color: #8a1214; font-size: 17px; }
+.note-form .empty { color: var(--ink); font-size: 17px; }
+
+.board-back { position: absolute; top: 12px; left: 16px; text-shadow: 0 1px 3px #000; }
+.board-problem { font-weight: 500; position: absolute; top: 12px; left: 50%; max-width: 40em; padding: 7px 16px; border-radius: 4px; background: var(--accent); color: var(--text); transform: translateX(-50%); }
+.board-archive { position: absolute; bottom: 10px; left: 50%; width: min(620px, 80vw); padding: 8px 20px; border: 1px dashed var(--line); border-radius: 4px; background: rgb(29 31 35 / 0.8); color: var(--dim); text-align: center; transform: translateX(-50%); }
+.board-archive.is-open { border-color: var(--gold); color: var(--text); }
+.board-archive.is-target { background: var(--accent); color: var(--text); }
+.note-in-hand { position: fixed; width: 170px; max-height: 130px; padding: 9px 11px; overflow: hidden; color: var(--ink); font-size: 19px; font-weight: 500; line-height: 21px; box-shadow: 6px 12px 18px rgb(0 0 0 / 0.4); transform: translate(-50%, -30%) rotate(-3deg); pointer-events: none; }
+
+/* By touch you scroll the board, and every note shows its menu. */
+@media (pointer: coarse) {
+  .note-text { touch-action: auto; cursor: pointer; }
+  .note time, .board-archive { display: none; }
+  .note select { width: 66px; height: 34px; opacity: 1; }
+}
+/*
+ * On a small screen the whole board would be too small to read. So it comes off the wall: it fills the
+ * screen, one column after the other, and you swipe through it.
+ */
+@media (max-width: 700px), (max-height: 500px) {
+  #office > .board-layer { top: 54px; width: 100% !important; height: auto !important; }
+  .board-layer > div, .board-layer > div > div, .board-surface { width: 100% !important; height: 100% !important; perspective: none !important; transform: none !important; }
+  .board { grid-template-columns: repeat(5, min(86vw, 380px)); overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior: contain; }
+  .board-column { scroll-snap-align: start; }
+  .board-column h2 { font-size: 26px; }
+  .board-notes { grid-template-columns: 1fr 1fr; padding-bottom: 28px; }
+  .board-problem { top: 62px; z-index: 1; width: calc(100vw - 28px); }
+}
+
+.note-sheet .note-form textarea { flex: none; height: 180px; }
+.note-sheet .note-form-row { flex-wrap: wrap; }

@@ -1,0 +1,31 @@
+/* The corners, as in view/room/ring.ts, but light enough for text on the panel. */
+.fight, .hud-fight { --red: #e0564f; --blue: #6a9ae6; }
+.fight .is-red, .hud-fight .is-red { --corner: var(--red); }
+.fight .is-blue, .hud-fight .is-blue { --corner: var(--blue); }
+
+.fight form { display: flex; flex-direction: column; gap: 14px; }
+.fight-corners { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; }
+.fight-corners > strong { font-size: 26px; font-style: italic; font-weight: 600; color: var(--gold); }
+.fight-corner { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 10px 12px 12px; border-top: 4px solid var(--corner); border-radius: 4px; background: var(--panel-light); font-weight: 600; }
+.fight-corner select { width: 100%; padding: 7px 8px; font-weight: 500; }
+.fight-corner span { overflow: hidden; min-height: 1.35em; color: var(--dim); font-size: 16px; font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
+.fight-question input { display: block; width: 100%; margin-top: 6px; padding: 8px 10px; }
+.fight-classics { display: flex; flex-wrap: wrap; gap: 6px; }
+.fight-classics button { padding: 2px 10px; background: none; color: var(--dim); font-size: 16px; }
+.fight-classics button:hover { color: var(--text); }
+.fight-start { align-self: flex-start; padding: 8px 20px; font-size: 21px; }
+
+.hud-fight { width: min(560px, calc(100vw - 28px)); padding: 10px 16px 12px; border: 1px solid var(--gold); border-radius: 5px; background: rgb(29 31 35 / 0.94); text-align: center; }
+.hud-fight h2 { margin-bottom: 6px; font: italic 600 24px/1.15 "Barlow Condensed", sans-serif; color: var(--gold); overflow-wrap: anywhere; }
+.fight-bars { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; }
+.fight-bars > strong { font-style: italic; font-weight: 600; color: var(--gold); }
+.fight-bar { text-align: left; }
+.fight-bar p { overflow: hidden; font-weight: 600; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+.fight-bar > div { display: flex; height: 12px; margin: 3px 0; border-radius: 3px; background: var(--page); overflow: hidden; }
+.fight-bar i { background: var(--corner); transition: width 0.25s ease-out; }
+.fight-bar small { display: block; overflow: hidden; color: var(--dim); font-size: 16px; text-overflow: ellipsis; white-space: nowrap; }
+.fight-bar.is-blue { text-align: right; }
+/* Both of them run out towards the outside. */
+.fight-bar.is-red > div { justify-content: flex-end; }
+.fight-result { margin-top: 8px; font-size: 21px; font-weight: 600; }
+.fight-after { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="office" viewBox="0 0 760 604" width="760" height="604" role="img" aria-label="An agent brings in helpers"><style>
+.office { --ink: #1f2126; --dim: #5d626b; --rule: #cfd2d8; --paper: #fbfaf6; --card: #ffffff;
+  --outside: #6d737d; --adapter: #a86a0c; --service: #2563a8; --line: #6b4bb8; --life: #24804a; --screen: #bf4f1a; --you: #b0392f; --shared: #4f5560; --news: #2563a8; --orders: #c4501a;
+  font-family: "Barlow", "Segoe UI", system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { .office { --ink: #ececea; --dim: #a5a9b1; --rule: #43474f; --paper: #17191d; --card: #212429;
+  --outside: #9aa0aa; --adapter: #e0a23a; --service: #6cabea; --line: #ab90ee; --life: #5fc487; --screen: #f08a52; --you: #ee7a6e; --shared: #b3b8c2; --news: #6cabea; --orders: #f08a52; } }
+.office text { fill: var(--ink); }
+.office .dim { fill: var(--dim); }
+.office .mono { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; }
+.office .paper { fill: var(--paper); }
+.office .card { fill: var(--card); stroke: var(--rule); }
+.office .frame { fill: none; stroke: var(--rule); stroke-dasharray: 5 4; }
+.office .rule { stroke: var(--rule); fill: none; }
+.office .outside { fill: var(--outside); }
+.office .adapter { fill: var(--adapter); }
+.office .service { fill: var(--service); }
+.office .line { fill: var(--line); }
+.office .life { fill: var(--life); }
+.office .screen { fill: var(--screen); }
+.office .you { fill: var(--you); }
+.office .shared { fill: var(--shared); }
+.office path.news { stroke: var(--news); fill: none; stroke-width: 1.8; }
+.office polygon.news, .office text.news { fill: var(--news); }
+.office path.orders { stroke: var(--orders); fill: none; stroke-width: 1.8; }
+.office polygon.orders, .office text.orders { fill: var(--orders); }
+</style><rect class="paper" width="760" height="604" rx="8"/><text x="236" y="40" font-size="17" font-weight="650">An agent brings in helpers</text>
+<path class="rule" d="M30 100 V590"/>
+<g transform="translate(34 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">T3 Code</text>
+</g>
+<path class="rule" d="M55 100 V590"/>
+<g transform="translate(59 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">T3 adapter</text>
+</g>
+<path class="rule" d="M80 100 V590"/>
+<g transform="translate(84 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">Services</text>
+</g>
+<path class="rule" d="M105 100 V590"/>
+<g transform="translate(109 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">Gateway</text>
+</g>
+<path class="rule" d="M130 100 V590"/>
+<g transform="translate(134 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">Link</text>
+</g>
+<path class="rule" d="M155 100 V590"/>
+<g transform="translate(159 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">Simulation</text>
+</g>
+<path class="rule" d="M180 100 V590"/>
+<g transform="translate(184 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">See and hear</text>
+</g>
+<path class="rule" d="M205 100 V590"/>
+<g transform="translate(209 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">You</text>
+</g>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M30 126 C30 149.5 55 149.5 55 173"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M55 173 C55 203.5 80 203.5 80 234"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M80 234 C80 272.5 155 272.5 155 311"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M155 311 C155 341.5 180 341.5 180 372"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M180 372 C180 402.5 30 402.5 30 433"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M30 433 C30 456.5 80 456.5 80 480"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M80 480 C80 510.5 155 510.5 155 541"/>
+<circle class="outside" cx="30" cy="126" r="9.5"/>
+<text x="30" y="130" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">1</text>
+<text x="236" y="130" font-size="13" class="outside" font-weight="650">T3 Code</text>
+<text x="236" y="146" font-size="13">A thread starts a subagent. That is a thread too, with a parent.</text>
+<circle class="adapter" cx="55" cy="173" r="9.5"/>
+<text x="55" y="177" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">2</text>
+<text x="236" y="177" font-size="13" class="adapter" font-weight="650">T3 adapter</text>
+<text x="236" y="193" font-size="13">Follows the parents up, so a helper's helper also belongs to the lead.</text>
+<text x="236" y="208" font-size="10.5" class="mono dim">server/src/sources/t3/threadBook.ts  parentOf</text>
+<circle class="service" cx="80" cy="234" r="9.5"/>
+<text x="80" y="238" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">3</text>
+<text x="236" y="238" font-size="13" class="service" font-weight="650">Roster</text>
+<text x="236" y="254" font-size="13">Helpers are in the room only while they are busy. Leads stay until you sign them</text>
+<text x="236" y="270" font-size="13">off.</text>
+<text x="236" y="285" font-size="10.5" class="mono dim">core/src/agent.ts  isInOffice</text>
+<circle class="life" cx="155" cy="311" r="9.5"/>
+<text x="155" y="315" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">4</text>
+<text x="236" y="315" font-size="13" class="life" font-weight="650">Seating</text>
+<text x="236" y="331" font-size="13">Keeps a chair for them at their lead's desk.</text>
+<text x="236" y="346" font-size="10.5" class="mono dim">web/src/simulation/seating.ts  placeFor</text>
+<circle class="screen" cx="180" cy="372" r="9.5"/>
+<text x="180" y="376" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">5</text>
+<text x="236" y="376" font-size="13" class="screen" font-weight="650">View and sound</text>
+<text x="236" y="392" font-size="13">The door opens, they walk in and open a laptop.</text>
+<text x="236" y="407" font-size="10.5" class="mono dim">web/src/view/room/door.ts  update</text>
+<circle class="outside" cx="30" cy="433" r="9.5"/>
+<text x="30" y="437" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">6</text>
+<text x="236" y="437" font-size="13" class="outside" font-weight="650">T3 Code</text>
+<text x="236" y="453" font-size="13">The helper is done.</text>
+<circle class="service" cx="80" cy="480" r="9.5"/>
+<text x="80" y="484" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">7</text>
+<text x="236" y="484" font-size="13" class="service" font-weight="650">Roster</text>
+<text x="236" y="500" font-size="13">Writes it down and tells the page that they left the room.</text>
+<text x="236" y="515" font-size="10.5" class="mono dim">server/src/agents/roster.ts  left</text>
+<circle class="life" cx="155" cy="541" r="9.5"/>
+<text x="155" y="545" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">8</text>
+<text x="236" y="545" font-size="13" class="life" font-weight="650">Simulation</text>
+<text x="236" y="561" font-size="13">Before going, they walk up to their lead and tell how it went.</text>
+<text x="236" y="576" font-size="10.5" class="mono dim">web/src/simulation/staff.ts  #reportToLead</text></svg>

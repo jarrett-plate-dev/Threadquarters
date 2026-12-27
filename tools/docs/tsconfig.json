@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "rootDir": ".", "outDir": "../../.local/types/docs", "tsBuildInfoFile": "../../.local/types/docs.tsbuildinfo", "lib": ["ES2024"], "types": ["node"] },
+  "include": ["*.ts"]
+}

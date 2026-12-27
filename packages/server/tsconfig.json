@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "rootDir": "src", "outDir": "../../.local/types/server", "tsBuildInfoFile": "../../.local/types/server.tsbuildinfo", "lib": ["ES2024"], "types": ["node"] },
+  "references": [{ "path": "../core" }],
+  "include": ["src"]
+}

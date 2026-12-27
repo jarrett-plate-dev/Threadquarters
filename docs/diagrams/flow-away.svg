@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="office" viewBox="0 0 760 481" width="760" height="481" role="img" aria-label="You come back after a while"><style>
+.office { --ink: #1f2126; --dim: #5d626b; --rule: #cfd2d8; --paper: #fbfaf6; --card: #ffffff;
+  --outside: #6d737d; --adapter: #a86a0c; --service: #2563a8; --line: #6b4bb8; --life: #24804a; --screen: #bf4f1a; --you: #b0392f; --shared: #4f5560; --news: #2563a8; --orders: #c4501a;
+  font-family: "Barlow", "Segoe UI", system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { .office { --ink: #ececea; --dim: #a5a9b1; --rule: #43474f; --paper: #17191d; --card: #212429;
+  --outside: #9aa0aa; --adapter: #e0a23a; --service: #6cabea; --line: #ab90ee; --life: #5fc487; --screen: #f08a52; --you: #ee7a6e; --shared: #b3b8c2; --news: #6cabea; --orders: #f08a52; } }
+.office text { fill: var(--ink); }
+.office .dim { fill: var(--dim); }
+.office .mono { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; }
+.office .paper { fill: var(--paper); }
+.office .card { fill: var(--card); stroke: var(--rule); }
+.office .frame { fill: none; stroke: var(--rule); stroke-dasharray: 5 4; }
+.office .rule { stroke: var(--rule); fill: none; }
+.office .outside { fill: var(--outside); }
+.office .adapter { fill: var(--adapter); }
+.office .service { fill: var(--service); }
+.office .line { fill: var(--line); }
+.office .life { fill: var(--life); }
+.office .screen { fill: var(--screen); }
+.office .you { fill: var(--you); }
+.office .shared { fill: var(--shared); }
+.office path.news { stroke: var(--news); fill: none; stroke-width: 1.8; }
+.office polygon.news, .office text.news { fill: var(--news); }
+.office path.orders { stroke: var(--orders); fill: none; stroke-width: 1.8; }
+.office polygon.orders, .office text.orders { fill: var(--orders); }
+</style><rect class="paper" width="760" height="481" rx="8"/><text x="236" y="40" font-size="17" font-weight="650">You come back after a while</text>
+<path class="rule" d="M30 100 V467"/>
+<g transform="translate(34 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">T3 Code</text>
+</g>
+<path class="rule" d="M55 100 V467"/>
+<g transform="translate(59 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">T3 adapter</text>
+</g>
+<path class="rule" d="M80 100 V467"/>
+<g transform="translate(84 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">Services</text>
+</g>
+<path class="rule" d="M105 100 V467"/>
+<g transform="translate(109 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">Gateway</text>
+</g>
+<path class="rule" d="M130 100 V467"/>
+<g transform="translate(134 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">Link</text>
+</g>
+<path class="rule" d="M155 100 V467"/>
+<g transform="translate(159 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">Simulation</text>
+</g>
+<path class="rule" d="M180 100 V467"/>
+<g transform="translate(184 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">See and hear</text>
+</g>
+<path class="rule" d="M205 100 V467"/>
+<g transform="translate(209 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">You</text>
+</g>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M205 126 C205 164.5 105 164.5 105 203"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M105 203 C105 233.5 80 233.5 80 264"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M80 264 C80 302.5 180 302.5 180 341"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M180 341 C180 379.5 205 379.5 205 418"/>
+<circle class="you" cx="205" cy="126" r="9.5"/>
+<text x="205" y="130" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">1</text>
+<text x="236" y="130" font-size="13" class="you" font-weight="650">You</text>
+<text x="236" y="146" font-size="13">Move the mouse, press a key or touch the screen, on any device. An open page alone</text>
+<text x="236" y="162" font-size="13">doesn't count.</text>
+<text x="236" y="177" font-size="10.5" class="mono dim">web/src/wiring/presence.ts  sayYouAreHere</text>
+<circle class="line" cx="105" cy="203" r="9.5"/>
+<text x="105" y="207" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">2</text>
+<text x="236" y="207" font-size="13" class="line" font-weight="650">Gateway</text>
+<text x="236" y="223" font-size="13">Passes it on. It isn't something you did, so it isn't in the log.</text>
+<text x="236" y="238" font-size="10.5" class="mono dim">server/src/gateway/officeSocket.ts  welcome</text>
+<circle class="service" cx="80" cy="264" r="9.5"/>
+<text x="80" y="268" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">3</text>
+<text x="236" y="268" font-size="13" class="service" font-weight="650">Presence</text>
+<text x="236" y="284" font-size="13">Compares it with the last time. More than half an hour ago means you were away, and</text>
+<text x="236" y="300" font-size="13">it remembers from when until when.</text>
+<text x="236" y="315" font-size="10.5" class="mono dim">server/src/presence/presenceService.ts  seeYou</text>
+<circle class="screen" cx="180" cy="341" r="9.5"/>
+<text x="180" y="345" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">4</text>
+<text x="236" y="345" font-size="13" class="screen" font-weight="650">Summary</text>
+<text x="236" y="361" font-size="13">Picks what came of everybody's work in that time: questions first, then failures,</text>
+<text x="236" y="377" font-size="13">finished work and new agents.</text>
+<text x="236" y="392" font-size="10.5" class="mono dim">web/src/shared/awayNews.ts  whileYouWereAway</text>
+<circle class="you" cx="205" cy="418" r="9.5"/>
+<text x="205" y="422" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">5</text>
+<text x="236" y="422" font-size="13" class="you" font-weight="650">You</text>
+<text x="236" y="438" font-size="13">Click on a line to go there. Close it, and it is put away on your other devices too.</text>
+<text x="236" y="453" font-size="10.5" class="mono dim">web/src/ui/away/awaySummary.tsx  AwaySummary</text></svg>

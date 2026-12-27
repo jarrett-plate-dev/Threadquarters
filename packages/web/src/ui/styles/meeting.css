@@ -1,0 +1,25 @@
+.meeting-call { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 12px 22px; border-bottom: 1px solid var(--line); }
+.meeting-call p, .meeting-on { flex-basis: 100%; }
+.meeting-on { display: flex; gap: 6px; }
+
+.report { border-left: 3px solid transparent; }
+.report:first-child { margin-top: 0; }
+/* Whoever has the word, like their bubble at the table. */
+.report.is-speaking { border-left-color: var(--gold); }
+.report h2 { font-size: 20px; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+.report header p { color: var(--dim); font-size: 16px; }
+.report .dot { display: inline-block; margin-right: 6px; }
+.report dl { margin: 10px 0 0; }
+.report dl > div { display: grid; grid-template-columns: 7.2em 1fr; gap: 10px; padding: 3px 0; }
+.report dt { color: var(--dim); }
+.report dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.report-steps { display: flex; align-items: center; gap: 8px; }
+.report progress { width: 110px; height: 8px; border: 0; border-radius: 4px; background: var(--page); overflow: hidden; }
+.report progress::-webkit-progress-bar { background: var(--page); }
+.report progress::-webkit-progress-value { background: var(--gold); }
+.report progress::-moz-progress-bar { background: var(--gold); }
+.report-words { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+.report-words * { font-size: inherit; }
+.report-answer { margin: 10px 0 0; padding: 8px 12px; border-left: 2px solid var(--gold); background: var(--panel); }
+.report-answer footer { margin-top: 4px; color: var(--dim); font-size: 15px; }
+.report > .empty, .report > .problem { margin-top: 8px; }

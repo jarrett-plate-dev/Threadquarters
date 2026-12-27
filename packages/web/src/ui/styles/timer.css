@@ -1,0 +1,14 @@
+.timer { display: flex; flex-direction: column; gap: 10px; }
+.timer h2 { font-size: 20px; font-weight: 600; }
+.timer h2:not(:first-child) { margin-top: 16px; }
+.timer input[type="text"] { padding: 8px 10px; }
+.timer-choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.timer .timer-choices button { padding: 8px 16px; }
+.timer-own { display: flex; align-items: center; gap: 10px; }
+.timer-own input { width: 4.5em; }
+.timer-left { font-size: 84px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.timer-left.is-focus { color: var(--focus); }
+.timer-left.is-break { color: var(--break); }
+.timer-about { font-size: 21px; overflow-wrap: anywhere; }
+.timer .empty { margin-top: 10px; }
+

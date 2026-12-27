@@ -1,0 +1,24 @@
+.radio h2 { margin: 24px 0 8px; font-size: 20px; font-weight: 600; }
+.radio ul { display: grid; gap: 6px; }
+.radio-presets { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 14px; }
+.radio-presets button { height: 100%; }
+.radio-found { grid-template-columns: minmax(0, 1fr); }
+.radio-search + .radio-found, .radio-search ~ .empty { margin-top: 10px; }
+.radio .card-row span { overflow: hidden; text-overflow: ellipsis; }
+.radio .card-row[aria-pressed="true"] { border-color: var(--gold); }
+.radio .card-row[aria-pressed="true"] strong { color: var(--gold); }
+
+.radio-now { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 5px; background: #14161a; }
+.radio-now.is-on { border-color: var(--gold); }
+.radio-now strong { font-size: 22px; font-weight: 600; overflow-wrap: anywhere; }
+.radio-now p { color: var(--dim); }
+.radio-now label, .radio-now .empty { grid-column: 1 / -1; }
+.radio-now label { display: flex; align-items: center; gap: 12px; color: var(--dim); }
+.radio-now input { flex: 1; accent-color: var(--gold); }
+
+.radio-search { display: flex; gap: 6px; }
+.radio-search input { flex: 1; min-width: 0; padding: 7px 10px; }
+
+.hud-radio { max-width: 16em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-radio span { color: var(--gold); }
+@media (max-width: 420px) { .radio-presets { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

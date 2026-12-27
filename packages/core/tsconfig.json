@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "rootDir": "src", "outDir": "../../.local/types/core", "tsBuildInfoFile": "../../.local/types/core.tsbuildinfo", "lib": ["ES2024"], "types": [] },
+  "include": ["src"]
+}

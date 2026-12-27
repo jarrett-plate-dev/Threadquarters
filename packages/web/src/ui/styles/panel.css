@@ -1,0 +1,84 @@
+.panel {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  /* From shared/panelWidth.ts, because the camera moves aside as far as the panel comes out. */
+  width: var(--panel-width);
+  border-left: 1px solid var(--line);
+  background: rgb(29 31 35 / 0.96);
+  animation: panel-in 0.35s ease-out;
+}
+@keyframes panel-in { from { transform: translateX(40px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .panel { animation: none; } }
+
+.panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 12px 12px 22px; border-bottom: 1px solid var(--line); }
+.panel-title { min-width: 0; }
+.panel-title h1 { font: 600 22px/1.25 "Cinzel", serif; overflow-wrap: anywhere; }
+.panel-title p { margin-top: 4px; color: var(--dim); font-size: 17px; }
+.panel-buttons { display: flex; flex: none; gap: 2px; }
+.panel-body { flex: 1; min-height: 0; padding: 16px 22px; overflow-y: auto; scrollbar-color: var(--line) transparent; }
+
+.markdown { overflow-wrap: anywhere; }
+.markdown > * + * { margin-top: 0.55em; }
+.markdown h3 { font-size: 1em; font-weight: 600; }
+.markdown ul { padding-left: 1.1em; list-style: disc; }
+.markdown ol { padding-left: 1.4em; list-style: decimal; }
+.markdown li + li { margin-top: 0.2em; }
+.markdown code, .markdown pre { border-radius: 3px; background: #14161a; font: 400 14px/1.4 Consolas, monospace; }
+.markdown code { padding: 1px 4px; }
+.markdown pre { max-height: 260px; padding: 8px 10px; overflow: auto; }
+.markdown blockquote { margin-left: 0; margin-right: 0; padding-left: 10px; border-left: 2px solid var(--line); color: var(--dim); }
+
+/* A picture that somebody showed. */
+.picture { display: block; max-width: 100%; margin-top: 6px; padding: 0; overflow: hidden; background: #14161a; cursor: zoom-in; }
+.picture img { display: block; max-width: 100%; max-height: 420px; }
+.picture-name { color: var(--dim); font-style: italic; }
+.picture-large { max-width: 100vw; max-height: none; padding: 0; border: 0; background: none; color: var(--text); pointer-events: auto; }
+.picture-large::backdrop { background: rgb(8 9 11 / 0.88); }
+.picture-large > img { display: block; max-width: 94vw; max-height: calc(94vh - 60px); margin: auto; cursor: zoom-out; }
+.picture-large footer { display: flex; align-items: center; justify-content: center; gap: 18px; padding-top: 14px; }
+.picture-large footer span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.picture-large footer :is(a, button) { flex: none; }
+
+.folder + .folder { margin-top: 26px; }
+.folder header p { color: var(--dim); font-size: 16px; }
+.folder h2 { font-size: 20px; font-weight: 600; }
+.sheet { margin-top: 10px; padding: 12px 14px; border-radius: 4px; background: var(--panel-light); }
+.sheet-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.sheet-buttons button { background: var(--panel); }
+.sheet-buttons button.quiet { background: none; }
+
+/* Whose work it is, one below the other. */
+.card-rows { max-height: 46vh; overflow-y: auto; scrollbar-color: var(--line) transparent; }
+.card-rows h2 { margin: 12px 0 6px; color: var(--dim); font-size: 17px; font-weight: 500; }
+.card-rows h2:first-child { margin-top: 0; }
+.card-rows ul { display: flex; flex-direction: column; gap: 6px; }
+.card-rows p + ul { margin-top: 6px; }
+.card-row { display: flex; flex-direction: column; width: 100%; text-align: left; }
+.card-row strong { font-weight: 600; overflow-wrap: anywhere; }
+.card-row span { color: var(--dim); font-size: 16px; }
+.card-row .dot { display: inline-block; margin-right: 6px; }
+
+/* Whose it is, when there are several teams. */
+.team-tag { flex: none; margin-right: 6px; padding: 0 6px; border: 1px solid var(--line); border-left: 3px solid; border-radius: 3px; color: var(--dim); font-size: 15px; }
+
+.help dl { margin: 0; }
+.help dl > div { display: grid; grid-template-columns: 7.2em 1fr; gap: 10px; padding: 4px 0; }
+.help dd { margin: 0; }
+.help h2 { margin: 22px 0 8px; font-size: 20px; font-weight: 600; }
+.help .empty { margin-top: 14px; }
+.help-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.help p + .help-buttons { margin-top: 8px; }
+
+.log-filter { display: flex; align-items: center; gap: 8px; padding: 10px 22px; border-bottom: 1px solid var(--line); color: var(--dim); }
+.log-filter select { flex: 1; min-width: 0; color: var(--text); }
+.log-day + .log-day { margin-top: 20px; }
+.log-day h2 { margin-bottom: 6px; color: var(--gold); font-size: 17px; font-weight: 600; }
+.log-line { display: grid; grid-template-columns: 3.6em 1fr; gap: 8px; padding: 5px 0; }
+.log-line time { color: var(--dim); font-variant-numeric: tabular-nums; }
+.log-line p { min-width: 0; overflow-wrap: anywhere; white-space: pre-line; }
+.log-line small { color: var(--dim); }
+.log-line strong { font-weight: 600; }
+.log-line.by-you strong:first-child { color: var(--gold); }
+.log-line.by-office p { color: var(--dim); }

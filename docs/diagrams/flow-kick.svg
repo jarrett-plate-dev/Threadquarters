@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="office" viewBox="0 0 760 709" width="760" height="709" role="img" aria-label="You kick somebody through a wall"><style>
+.office { --ink: #1f2126; --dim: #5d626b; --rule: #cfd2d8; --paper: #fbfaf6; --card: #ffffff;
+  --outside: #6d737d; --adapter: #a86a0c; --service: #2563a8; --line: #6b4bb8; --life: #24804a; --screen: #bf4f1a; --you: #b0392f; --shared: #4f5560; --news: #2563a8; --orders: #c4501a;
+  font-family: "Barlow", "Segoe UI", system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { .office { --ink: #ececea; --dim: #a5a9b1; --rule: #43474f; --paper: #17191d; --card: #212429;
+  --outside: #9aa0aa; --adapter: #e0a23a; --service: #6cabea; --line: #ab90ee; --life: #5fc487; --screen: #f08a52; --you: #ee7a6e; --shared: #b3b8c2; --news: #6cabea; --orders: #f08a52; } }
+.office text { fill: var(--ink); }
+.office .dim { fill: var(--dim); }
+.office .mono { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; }
+.office .paper { fill: var(--paper); }
+.office .card { fill: var(--card); stroke: var(--rule); }
+.office .frame { fill: none; stroke: var(--rule); stroke-dasharray: 5 4; }
+.office .rule { stroke: var(--rule); fill: none; }
+.office .outside { fill: var(--outside); }
+.office .adapter { fill: var(--adapter); }
+.office .service { fill: var(--service); }
+.office .line { fill: var(--line); }
+.office .life { fill: var(--life); }
+.office .screen { fill: var(--screen); }
+.office .you { fill: var(--you); }
+.office .shared { fill: var(--shared); }
+.office path.news { stroke: var(--news); fill: none; stroke-width: 1.8; }
+.office polygon.news, .office text.news { fill: var(--news); }
+.office path.orders { stroke: var(--orders); fill: none; stroke-width: 1.8; }
+.office polygon.orders, .office text.orders { fill: var(--orders); }
+</style><rect class="paper" width="760" height="709" rx="8"/><text x="236" y="40" font-size="17" font-weight="650">You kick somebody through a wall</text>
+<path class="rule" d="M30 100 V695"/>
+<g transform="translate(34 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">T3 Code</text>
+</g>
+<path class="rule" d="M55 100 V695"/>
+<g transform="translate(59 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">T3 adapter</text>
+</g>
+<path class="rule" d="M80 100 V695"/>
+<g transform="translate(84 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">Services</text>
+</g>
+<path class="rule" d="M105 100 V695"/>
+<g transform="translate(109 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">Gateway</text>
+</g>
+<path class="rule" d="M130 100 V695"/>
+<g transform="translate(134 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">Link</text>
+</g>
+<path class="rule" d="M155 100 V695"/>
+<g transform="translate(159 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">Simulation</text>
+</g>
+<path class="rule" d="M180 100 V695"/>
+<g transform="translate(184 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">See and hear</text>
+</g>
+<path class="rule" d="M205 100 V695"/>
+<g transform="translate(209 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">You</text>
+</g>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M205 126 C205 156.5 155 156.5 155 187"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M155 187 C155 225.5 155 225.5 155 264"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M155 264 C155 294.5 180 294.5 180 325"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M180 325 C180 363.5 130 363.5 130 402"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M130 402 C130 432.5 80 432.5 80 463"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M80 463 C80 493.5 80 493.5 80 524"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M80 524 C80 554.5 155 554.5 155 585"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M155 585 C155 615.5 205 615.5 205 646"/>
+<circle class="you" cx="205" cy="126" r="9.5"/>
+<text x="205" y="130" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">1</text>
+<text x="236" y="130" font-size="13" class="you" font-weight="650">You</text>
+<text x="236" y="146" font-size="13">Stand next to an agent and press F.</text>
+<text x="236" y="161" font-size="10.5" class="mono dim">web/src/main.tsx  keysFor</text>
+<circle class="life" cx="155" cy="187" r="9.5"/>
+<text x="155" y="191" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">2</text>
+<text x="236" y="191" font-size="13" class="life" font-weight="650">Mischief</text>
+<text x="236" y="207" font-size="13">You jump, feet first. What lies behind them decides how it ends: through the wall,</text>
+<text x="236" y="223" font-size="13">through a window, or flat against the whiteboard.</text>
+<text x="236" y="238" font-size="10.5" class="mono dim">web/src/simulation/mischief.ts  #kickOut</text>
+<circle class="life" cx="155" cy="264" r="9.5"/>
+<text x="155" y="268" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">3</text>
+<text x="236" y="268" font-size="13" class="life" font-weight="650">Flight</text>
+<text x="236" y="284" font-size="13">Follows them through the air. The agent itself never notices and works on.</text>
+<text x="236" y="299" font-size="10.5" class="mono dim">web/src/simulation/flight.ts  Flight</text>
+<circle class="screen" cx="180" cy="325" r="9.5"/>
+<text x="180" y="329" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">4</text>
+<text x="236" y="329" font-size="13" class="screen" font-weight="650">View and sound</text>
+<text x="236" y="345" font-size="13">Get to hear what happened in this frame: a hole and rubble, WHAM, a whistle that</text>
+<text x="236" y="361" font-size="13">fades away.</text>
+<text x="236" y="376" font-size="10.5" class="mono dim">web/src/view/officeView.ts  showHappenings</text>
+<circle class="line" cx="130" cy="402" r="9.5"/>
+<text x="130" y="406" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">5</text>
+<text x="236" y="406" font-size="13" class="line" font-weight="650">Handiwork</text>
+<text x="236" y="422" font-size="13">Tells the server about the hole. You didn't have to wait for that.</text>
+<text x="236" y="437" font-size="10.5" class="mono dim">web/src/wiring/hands.ts  #remember</text>
+<circle class="service" cx="80" cy="463" r="9.5"/>
+<text x="80" y="467" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">6</text>
+<text x="236" y="467" font-size="13" class="service" font-weight="650">Actions</text>
+<text x="236" y="483" font-size="13">Passes it on without a line in the log: the log is about the work.</text>
+<text x="236" y="498" font-size="10.5" class="mono dim">server/src/actions/officeActions.ts  #carryOut</text>
+<circle class="service" cx="80" cy="524" r="9.5"/>
+<text x="80" y="528" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">7</text>
+<text x="236" y="528" font-size="13" class="service" font-weight="650">Room</text>
+<text x="236" y="544" font-size="13">Saves the hole, so it is still there tomorrow and on your phone.</text>
+<text x="236" y="559" font-size="10.5" class="mono dim">server/src/room/roomService.ts  breakWall</text>
+<circle class="life" cx="155" cy="585" r="9.5"/>
+<text x="155" y="589" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">8</text>
+<text x="236" y="589" font-size="13" class="life" font-weight="650">Staff</text>
+<text x="236" y="605" font-size="13">They are back on their chair with a pop, dizzy for a moment.</text>
+<text x="236" y="620" font-size="10.5" class="mono dim">web/src/simulation/staff.ts  comeBackIn</text>
+<circle class="you" cx="205" cy="646" r="9.5"/>
+<text x="205" y="650" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">9</text>
+<text x="236" y="650" font-size="13" class="you" font-weight="650">You</text>
+<text x="236" y="666" font-size="13">Walk to the hole and press R to repair it.</text>
+<text x="236" y="681" font-size="10.5" class="mono dim">web/src/simulation/mischief.ts  repair</text></svg>

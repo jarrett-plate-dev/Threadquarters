@@ -1,0 +1,28 @@
+{
+  "name": "agent-office",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node tools/ready/ready.mjs && npm run build && node packages/server/src/main.ts",
+    "demo": "node tools/ready/ready.mjs && npm run build && node packages/server/src/demo.ts",
+    "dev": "node --watch packages/server/src/main.ts",
+    "dev:demo": "node --watch packages/server/src/demo.ts",
+    "dev:web": "npm run dev -w @office/web",
+    "build": "npm run build -w @office/web",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "docs": "node tools/docs/draw.ts",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

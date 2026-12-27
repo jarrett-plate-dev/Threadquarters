@@ -1,0 +1,20 @@
+# Keys and saved data
+.local/
+
+# Fetched and built
+node_modules/
+dist/
+__pycache__/
+
+# The people, from Mixamo, which may not be passed on as loose files. See docs/ASSETS.md
+/agent-office-people/
+/agent-office-people*.zip
+/packages/web/public/models/*
+!/packages/web/public/models/furniture.glb
+
+# Downloads that people, furniture and sounds are made from
+/asset-sources/
+
+# What the owner writes and films about it
+/docs/STORY.md
+/docs/video/

@@ -1,0 +1,82 @@
+.over-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.bubble {
+  max-width: 260px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgb(229 221 203 / 0.95);
+  color: #1d1f23;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.bubble:empty {
+  display: none;
+}
+
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 210px;
+  padding: 3px 9px 3px 7px;
+  border-left: 3px solid transparent;
+  border-radius: 4px;
+  background: rgb(29 31 35 / 0.82);
+}
+
+.tag.is-away {
+  display: none;
+}
+
+.tag-words {
+  min-width: 0;
+}
+
+.tag-name,
+.tag-detail {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tag-name {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.tag-detail {
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.tag-detail:empty {
+  display: none;
+}
+
+.tag-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.tag.is-helper {
+  max-width: 150px;
+  padding: 2px 7px;
+  opacity: 0.88;
+}
+
+.tag.is-helper .tag-name {
+  font-size: 13px;
+  font-weight: 500;
+}

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="office" viewBox="0 0 760 636" width="760" height="636" role="img" aria-label="Somebody shows a picture"><style>
+.office { --ink: #1f2126; --dim: #5d626b; --rule: #cfd2d8; --paper: #fbfaf6; --card: #ffffff;
+  --outside: #6d737d; --adapter: #a86a0c; --service: #2563a8; --line: #6b4bb8; --life: #24804a; --screen: #bf4f1a; --you: #b0392f; --shared: #4f5560; --news: #2563a8; --orders: #c4501a;
+  font-family: "Barlow", "Segoe UI", system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { .office { --ink: #ececea; --dim: #a5a9b1; --rule: #43474f; --paper: #17191d; --card: #212429;
+  --outside: #9aa0aa; --adapter: #e0a23a; --service: #6cabea; --line: #ab90ee; --life: #5fc487; --screen: #f08a52; --you: #ee7a6e; --shared: #b3b8c2; --news: #6cabea; --orders: #f08a52; } }
+.office text { fill: var(--ink); }
+.office .dim { fill: var(--dim); }
+.office .mono { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; }
+.office .paper { fill: var(--paper); }
+.office .card { fill: var(--card); stroke: var(--rule); }
+.office .frame { fill: none; stroke: var(--rule); stroke-dasharray: 5 4; }
+.office .rule { stroke: var(--rule); fill: none; }
+.office .outside { fill: var(--outside); }
+.office .adapter { fill: var(--adapter); }
+.office .service { fill: var(--service); }
+.office .line { fill: var(--line); }
+.office .life { fill: var(--life); }
+.office .screen { fill: var(--screen); }
+.office .you { fill: var(--you); }
+.office .shared { fill: var(--shared); }
+.office path.news { stroke: var(--news); fill: none; stroke-width: 1.8; }
+.office polygon.news, .office text.news { fill: var(--news); }
+.office path.orders { stroke: var(--orders); fill: none; stroke-width: 1.8; }
+.office polygon.orders, .office text.orders { fill: var(--orders); }
+</style><rect class="paper" width="760" height="636" rx="8"/><text x="236" y="40" font-size="17" font-weight="650">Somebody shows a picture</text>
+<path class="rule" d="M30 100 V622"/>
+<g transform="translate(34 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">T3 Code</text>
+</g>
+<path class="rule" d="M55 100 V622"/>
+<g transform="translate(59 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">T3 adapter</text>
+</g>
+<path class="rule" d="M80 100 V622"/>
+<g transform="translate(84 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">Services</text>
+</g>
+<path class="rule" d="M105 100 V622"/>
+<g transform="translate(109 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">Gateway</text>
+</g>
+<path class="rule" d="M130 100 V622"/>
+<g transform="translate(134 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">Link</text>
+</g>
+<path class="rule" d="M155 100 V622"/>
+<g transform="translate(159 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">Simulation</text>
+</g>
+<path class="rule" d="M180 100 V622"/>
+<g transform="translate(184 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">See and hear</text>
+</g>
+<path class="rule" d="M205 100 V622"/>
+<g transform="translate(209 92) rotate(-52)">
+<text x="0" y="0" font-size="11.5" class="dim">You</text>
+</g>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M30 126 C30 157.5 55 157.5 55 189"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M55 189 C55 219.5 55 219.5 55 250"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M55 250 C55 288.5 180 288.5 180 327"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M180 327 C180 357.5 105 357.5 105 388"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M105 388 C105 426.5 55 426.5 55 465"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M55 465 C55 495.5 80 495.5 80 526"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M80 526 C80 556.5 205 556.5 205 587"/>
+<circle class="outside" cx="30" cy="126" r="9.5"/>
+<text x="30" y="130" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">1</text>
+<text x="236" y="130" font-size="13" class="outside" font-weight="650">T3 Code</text>
+<text x="236" y="146" font-size="13">Sends the message: with a picture you put in, or with the path of one that the agent</text>
+<text x="236" y="162" font-size="13">made.</text>
+<circle class="adapter" cx="55" cy="189" r="9.5"/>
+<text x="55" y="193" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">2</text>
+<text x="236" y="193" font-size="13" class="adapter" font-weight="650">T3 adapter</text>
+<text x="236" y="209" font-size="13">Writes a door of the office in the text instead of the path.</text>
+<text x="236" y="224" font-size="10.5" class="mono dim">server/src/sources/t3/translateTalk.ts  linkPictures</text>
+<circle class="adapter" cx="55" cy="250" r="9.5"/>
+<text x="55" y="254" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">3</text>
+<text x="236" y="254" font-size="13" class="adapter" font-weight="650">Album</text>
+<text x="236" y="270" font-size="13">Remembers what is behind that door. Only pictures that somebody really showed get</text>
+<text x="236" y="286" font-size="13">one.</text>
+<text x="236" y="301" font-size="10.5" class="mono dim">server/src/sources/t3/album.ts  Album</text>
+<circle class="screen" cx="180" cy="327" r="9.5"/>
+<text x="180" y="331" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">4</text>
+<text x="236" y="331" font-size="13" class="screen" font-weight="650">Conversation</text>
+<text x="236" y="347" font-size="13">Finds the picture between the words, and asks for it.</text>
+<text x="236" y="362" font-size="10.5" class="mono dim">web/src/ui/shared/picture.tsx  Picture</text>
+<circle class="line" cx="105" cy="388" r="9.5"/>
+<text x="105" y="392" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">5</text>
+<text x="236" y="392" font-size="13" class="line" font-weight="650">Gateway</text>
+<text x="236" y="408" font-size="13">Lets only you in, like everywhere else, and passes the question on to the team it is</text>
+<text x="236" y="424" font-size="13">from.</text>
+<text x="236" y="439" font-size="10.5" class="mono dim">server/src/gateway/pictures.ts  servePicture</text>
+<circle class="adapter" cx="55" cy="465" r="9.5"/>
+<text x="55" y="469" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">6</text>
+<text x="236" y="469" font-size="13" class="adapter" font-weight="650">Album</text>
+<text x="236" y="485" font-size="13">Gets it from T3, or from the disk when the agent works on this PC.</text>
+<text x="236" y="500" font-size="10.5" class="mono dim">server/src/sources/t3/album.ts  open</text>
+<circle class="service" cx="80" cy="526" r="9.5"/>
+<text x="80" y="530" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">7</text>
+<text x="236" y="530" font-size="13" class="service" font-weight="650">Picture</text>
+<text x="236" y="546" font-size="13">Looks inside. Anything that isn't a picture stays where it is.</text>
+<text x="236" y="561" font-size="10.5" class="mono dim">server/src/agents/picture.ts  asPicture</text>
+<circle class="you" cx="205" cy="587" r="9.5"/>
+<text x="205" y="591" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">8</text>
+<text x="236" y="591" font-size="13" class="you" font-weight="650">You</text>
+<text x="236" y="607" font-size="13">Click on it to see it large.</text></svg>

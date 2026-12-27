@@ -1,0 +1,22 @@
+.coins { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.coins i { display: inline-block; width: 0.78em; height: 0.78em; margin-right: 0.32em; border: 2px solid #b9791c; border-radius: 50%; background: #ffd24a; vertical-align: -0.08em; }
+.is-only-read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.shop-purse { padding: 12px 14px; border: 1px solid var(--gold); border-radius: 5px; background: #14161a; }
+.shop-purse > p { font-size: 21px; }
+.shop-purse .coins { color: var(--gold); font-size: 26px; font-weight: 600; }
+.shop-rocket { display: block; margin-top: 8px; }
+.shop-rocket progress { display: block; width: 100%; height: 10px; margin: 5px 0; accent-color: var(--gold); }
+.shop-rocket span { color: var(--dim); font-size: 16px; }
+
+.shop h2 { margin: 24px 0 8px; font-size: 20px; font-weight: 600; }
+.shop ul { display: grid; gap: 6px; }
+.shop-item { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel-light); }
+.shop-item.is-yours { background: none; }
+.shop-item strong { font-weight: 600; }
+.shop-item p { color: var(--dim); font-size: 16px; line-height: 1.25; }
+.shop-item .shop-needs { color: var(--gold); }
+.shop-picture { font-size: 27px; line-height: 1; text-align: center; }
+.shop-item button { min-width: 5.4em; background: var(--panel); }
+.shop-item button:not(:disabled) { border-color: var(--gold); }
+.shop-yours { min-width: 4.2em; color: var(--gold); text-align: center; }

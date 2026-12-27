@@ -1,0 +1,65 @@
+/* Shade behind the words in the corners. Name tags walk by there too. */
+.hud::before, .hud::after { content: ""; position: absolute; left: 0; pointer-events: none; }
+.hud::before { top: 0; width: 420px; height: 320px; background: radial-gradient(farthest-side at top left, rgb(10 11 14 / 0.94) 40%, transparent); }
+.hud::after { bottom: 0; width: min(780px, 100%); height: 72px; background: linear-gradient(to top, rgb(10 11 14 / 0.8) 40%, transparent); mask: linear-gradient(to right, #000 60%, transparent); }
+.hud-tally { position: absolute; z-index: 1; top: 18px; left: 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-shadow: 0 1px 4px rgb(0 0 0 / 0.8); }
+.hud-tally h1 { font: 600 24px/1.2 "Cinzel", serif; letter-spacing: 0.04em; }
+.hud-tally p { font-size: 20px; }
+.hud-tally .hud-kinds { color: var(--dim); font-size: 17px; }
+.hud-tally button { background: rgb(29 31 35 / 0.85); }
+.hud-tally .is-urgent { border-color: var(--accent); background: var(--accent); font-weight: 600; }
+
+.hud-tally .hud-asleep { color: var(--dim); font-size: 17px; }
+
+.hud-top { position: absolute; top: 18px; left: 50%; display: flex; flex-direction: column; align-items: center; gap: 8px; width: max-content; transform: translateX(-50%); }
+.hud-welcome { max-width: 21em; padding: 10px 18px; border: 1px solid var(--gold); border-radius: 4px; background: rgb(29 31 35 / 0.92); font-size: 20px; text-align: center; text-wrap: balance; }
+.hud-trouble { max-width: 30em; padding: 8px 16px; border-radius: 4px; background: var(--accent); text-align: center; }
+.hud-prompts { position: absolute; bottom: 72px; left: 50%; display: flex; flex-direction: column; align-items: center; gap: 8px; width: max-content; max-width: calc(100vw - 28px); transform: translateX(-50%); }
+.hud-prompts > p { padding: 3px 12px; border-radius: 4px; background: rgb(29 31 35 / 0.85); }
+.hud-prompts button { max-width: 80vw; background: rgb(29 31 35 / 0.92); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-prompts button.main { background: var(--accent); }
+.hud-prompts kbd { margin-right: 6px; }
+.hud-prompts-more { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.hud-prompts-more.is-nonsense button:not(.main) { border-style: dashed; background: rgb(29 31 35 / 0.8); color: var(--dim); font-size: 16px; }
+.hud-prompt { padding: 7px 16px; font-size: 21px; }
+.hud-prompt kbd, .hud-prompts p + .hud-prompts-more kbd { border-color: var(--gold); color: var(--gold); }
+
+.hud-thumb-buttons { position: absolute; right: 18px; bottom: 150px; }
+.hud-thumb-buttons button { display: block; width: 62px; height: 62px; margin: 0 7px 12px; padding: 0; border-radius: 50%; background: rgb(29 31 35 / 0.75); font-size: 16px; line-height: 1.1; }
+.hud-thumb-buttons .is-big { width: 76px; height: 76px; margin: 0; font-size: 20px; font-weight: 600; }
+
+.hud-corner { position: absolute; z-index: 1; top: 18px; right: 22px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.hud-timer { display: flex; align-items: center; gap: 10px; max-width: 22em; background: rgb(29 31 35 / 0.85); }
+.hud-timer span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-timer strong { font-size: 24px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.hud-timer.is-focus { border-color: var(--focus); }
+.hud-timer.is-break { border-color: var(--break); }
+.hud-card { display: flex; flex-direction: column; gap: 10px; width: min(340px, calc(100vw - 28px)); padding: 14px 16px; border: 1px solid var(--gold); border-radius: 5px; background: rgb(29 31 35 / 0.96); pointer-events: auto; }
+.hud-keys { position: absolute; z-index: 1; bottom: 18px; left: 22px; display: flex; flex-wrap: wrap; gap: 2px 12px; color: var(--dim); font-size: 16px; text-shadow: 0 1px 3px #000; }
+
+.hud-stick { position: absolute; width: 112px; height: 112px; margin: -56px 0 0 -56px; border: 2px solid rgb(229 221 203 / 0.35); border-radius: 50%; }
+.hud-stick i { position: absolute; inset: 34px; border-radius: 50%; background: rgb(229 221 203 / 0.4); }
+
+@media (pointer: coarse) {
+  .hud-prompt { padding: 12px 20px; }
+  .hud-prompts-more button { padding: 9px 14px; }
+}
+/* On a phone the numbers go beside each other, so they don't cover the board, and whatever else there is comes below them. */
+@media (max-width: 700px) {
+  .hud { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; padding: 12px 14px 0; }
+  .hud::before { width: 100%; height: 170px; background: linear-gradient(to bottom, rgb(10 11 14 / 0.85) 40%, transparent); }
+  .hud-tally { position: relative; top: 0; left: 0; width: 100%; flex-flow: row wrap; align-items: center; gap: 6px 10px; }
+  .hud-tally h1 { flex-basis: 100%; font-size: 20px; }
+  .hud-tally p { font-size: 18px; }
+  .hud-corner { display: contents; }
+  .hud-timer { position: absolute; z-index: 2; top: 8px; right: 14px; padding: 2px 10px; }
+  .hud-timer span { display: none; }
+  .hud-corner .card-rows { max-height: 34vh; }
+  /* Above the round buttons. */
+  .hud-card { position: relative; z-index: 1; }
+  .hud-top { position: relative; top: 0; left: 0; width: 100%; transform: none; }
+  .hud-trouble, .hud-welcome { width: 100%; }
+  .hud-keys { left: 14px; right: 14px; }
+  /* Above everything you could do at a desk. */
+  .hud-thumb-buttons { bottom: 226px; }
+}
