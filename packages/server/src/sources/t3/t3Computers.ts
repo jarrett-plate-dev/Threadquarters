@@ -29,7 +29,7 @@ export class T3Computers implements Connector {
       place: ITS_PLACE,
       about: "T3 Code makes a key for the office. With it the office can read and steer your threads for 90 days, and nothing else.",
     },
-    command: "t3 pair --tailscale --scope orchestration:read --scope orchestration:operate --label Agent-Office",
+    command: "t3 pair --tailscale --scope orchestration:read --scope orchestration:operate --label Threadquarters",
     needs: "T3 Code has to be open on that computer, and both computers have to be in your Tailscale network. If you wrote access rules there, let this computer reach the other one on tcp 443. If t3 pair says that port is taken, add --tailscale-serve-port 4443 and allow 4443 instead.",
   };
   readonly #dataDir: string;

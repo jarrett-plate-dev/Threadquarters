@@ -82,7 +82,7 @@ export function overview(): string {
   const underWork = bottom(p.board) + 20;
   const overWork = p.board.y - 14;
 
-  return picture(1338, "The parts of Agent Office and what goes between them", [
+  return picture(1338, "The parts of Threadquarters and what goes between them", [
     text(20, 40, "T3 Code", { size: 16, bold: true }),
     text(20, 58, "Runs the agents. It's a separate app on each of your computers.", { size: 12, look: "dim" }),
     `<path class="rule" d="M16 72 H628"/>`,

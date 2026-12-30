@@ -1,4 +1,4 @@
-# Agent Office
+# Threadquarters
 
 I run my coding agents in [T3 Code](https://t3.codes) and I wanted to actually watch them work, so I built them an office. Every thread gets its own person at a desk. I can walk around, see what everybody's doing, answer whoever's stuck, and start new agents from a whiteboard. I can also drop kick them through a wall.
 
@@ -17,12 +17,12 @@ You need:
 Then run this in a terminal:
 
 ```
-git clone https://github.com/jarrett-plate-dev/agent-office.git
-cd agent-office
+git clone https://github.com/jarrett-plate-dev/Threadquarters.git
+cd Threadquarters
 npm start
 ```
 
-The first time takes a little longer because it has to install everything. When you see `Agent Office: http://127.0.0.1:4180`, open that in your browser. Leave the terminal open while you use it. Ctrl + C shuts it down.
+The first time takes a little longer because it has to install everything. When you see `Threadquarters: http://127.0.0.1:4180`, open that in your browser. Leave the terminal open while you use it. Ctrl + C shuts it down.
 
 You start out in an empty office with both doors locked.
 
@@ -52,10 +52,10 @@ Your keys, notes and history are saved in the `.local` folder. Git ignores that 
 |---|---|
 | `npm` isn't recognized or can't be found | Install [Node](https://nodejs.org) and open a new terminal |
 | "Running scripts is disabled on this system" | That's PowerShell. Use `npm.cmd start` instead |
-| "Agent Office needs Node 24 or newer" | Update [Node](https://nodejs.org) and open a new terminal |
+| "Threadquarters needs Node 24 or newer" | Update [Node](https://nodejs.org) and open a new terminal |
 | "Port 4180 is taken" | You probably already have the office open in another terminal. If something else is using the port, pick a different one: `$env:OFFICE_PORT=4181; npm start` in PowerShell, or `OFFICE_PORT=4181 npm start` on a Mac |
 | "Can't find T3 Code on this computer" | Open the T3 Code app once and try again |
-| "The people in agent-office-people don't fit" | Your [custom people](#using-different-people) are too old for this version. Delete that folder and the zip, then start it again |
+| "The people in threadquarters-people don't fit" | Your [custom people](#using-different-people) are too old for this version. Delete that folder and the zip, then start it again |
 
 I built this on Windows and that's where I use it, with T3 Code 0.1.16. It should work on Mac and Linux too, but I haven't tried running it there.
 
@@ -167,7 +167,7 @@ I use this for my Mac. Its agents show up in the same room, on their own side.
 2. Open T3 Code on the other computer and run this in a terminal there:
 
    ```
-   t3 pair --tailscale --scope orchestration:read --scope orchestration:operate --label Agent-Office
+   t3 pair --tailscale --scope orchestration:read --scope orchestration:operate --label Threadquarters
    ```
 
 3. Click on the locked door in the office and paste in the link you got. Give the computer a name and connect it. The link only works once and it expires after five minutes.
@@ -192,7 +192,7 @@ If it won't load, make sure Tailscale was already running when you started the o
 
 ## Using different people
 
-If you have an `agent-office-people.zip`, put it in this folder next to the README and run `npm start` again. You don't have to unzip it. To go back to the normal ones, delete the zip and the `agent-office-people` folder.
+If you have a `threadquarters-people.zip`, put it in this folder next to the README and run `npm start` again. You don't have to unzip it. To go back to the normal ones, delete the zip and the `threadquarters-people` folder.
 
 If you want to make your own, look at [docs/ASSETS.md](docs/ASSETS.md).
 

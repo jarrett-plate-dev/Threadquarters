@@ -5,7 +5,7 @@ You only need this if you want to change how people look or move, or add your ow
 | What | Where | In the repo? |
 |---|---|---|
 | Six simple people with all their animations | `packages/web/public/people` | Yes |
-| Six better looking ones from Mixamo | `agent-office-people/` | No, Adobe's terms don't let me share them. If you have this folder, the office uses these instead of the simple ones |
+| Six better looking ones from Mixamo | `threadquarters-people/` | No, Adobe's terms don't let me share them. If you have this folder, the office uses these instead of the simple ones |
 | Furniture | `packages/web/public/models/furniture.glb` | Yes |
 | Sounds | `packages/web/public/sounds` | Yes |
 
@@ -16,7 +16,7 @@ For the people and furniture you need [Blender](https://www.blender.org) 5.3. Fo
 ```
 blender -b --factory-startup --python tools/assets/build_people.py -- simple packages/web/public/people docs/moves daniel
 blender -b --factory-startup --python tools/assets/build_people.py -- simple packages/web/public/people
-blender -b --factory-startup --python tools/assets/build_people.py -- mixamo agent-office-people
+blender -b --factory-startup --python tools/assets/build_people.py -- mixamo threadquarters-people
 blender -b --factory-startup --python tools/assets/build_furniture.py -- packages/web/public/models
 python3 -I tools/assets/build_sounds.py packages/web/public/sounds
 ```
@@ -26,8 +26,8 @@ The first one only builds Daniel and makes the pictures you see below, which is 
 If you change an animation, build both sets again. Otherwise the older ones won't work anymore. To use your Mixamo people on another computer, zip them up with this in PowerShell or the Mac Terminal and put the zip next to the README over there:
 
 ```
-cd agent-office-people
-tar -a -cf ../agent-office-people.zip *
+cd threadquarters-people
+tar -a -cf ../threadquarters-people.zip *
 ```
 
 ### What to download first

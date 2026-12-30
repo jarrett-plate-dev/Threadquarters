@@ -81,6 +81,6 @@ export function scripts(): string {
     }
     y += 18;
   }
-  return picture(y - 6, "The scripts of Agent Office, what each runs and what comes out", content.join(""));
+  return picture(y - 6, "The scripts of Threadquarters, what each runs and what comes out", content.join(""));
 }
 

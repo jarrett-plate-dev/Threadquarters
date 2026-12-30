@@ -7,8 +7,8 @@ dist/
 __pycache__/
 
 # People of your own. Those from Mixamo may not be passed on as loose files, see docs/ASSETS.md
-/agent-office-people/
-/agent-office-people*.zip
+/threadquarters-people/
+/threadquarters-people*.zip
 
 # Downloads that people, furniture and sounds are made from
 /asset-sources/

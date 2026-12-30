@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 /** The folder the office takes them from, see packages/server/src/config.ts, and the name of the zip. */
-export const PEOPLE = "agent-office-people";
+export const PEOPLE = "threadquarters-people";
 
 /** Whether there are any. A zip that is newer than who is there replaces them. */
 export function bringInPeople(root) {
