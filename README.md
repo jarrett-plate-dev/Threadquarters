@@ -276,3 +276,7 @@ npm run docs      # draws the pictures in docs/diagrams again
 | [Flows](docs/FLOWS.md) | Seventeen things that happen in the office, step by step through the code |
 | [Scripts](docs/SCRIPTS.md) | What each command and script does, and the settings |
 | [Assets](docs/ASSETS.md) | Every movement, where it comes from, and the terms |
+
+## License
+
+[MIT](LICENSE): use it, change it and pass it on as you like, as long as the license text stays with it. The sounds and furniture are CC0 and the fonts are under the Open Font License, so they may go along: [who made what](docs/ASSETS.md#terms).

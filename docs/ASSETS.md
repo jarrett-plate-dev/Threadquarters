@@ -153,6 +153,8 @@ The radio's music isn't in the repository. It comes straight from the stations i
 
 ## Terms
 
+The project is under the [MIT license](../LICENSE), and so is everything here that is part of it. The rest keeps its own terms:
+
 | What | From | Terms |
 |---|---|---|
 | The simple people and all they do | `figures.py`, `moves.py`, `poses.py` and `stand_ins.py` | Part of this project |
