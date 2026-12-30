@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="office" viewBox="0 0 760 1004" width="760" height="1004" role="img" aria-label="You connect your agents"><style>
+<svg xmlns="http://www.w3.org/2000/svg" class="office" viewBox="0 0 760 972" width="760" height="972" role="img" aria-label="You connect your agents"><style>
 .office { --ink: #1f2126; --dim: #5d626b; --rule: #cfd2d8; --paper: #fbfaf6; --card: #ffffff;
   --outside: #6d737d; --adapter: #a86a0c; --service: #2563a8; --line: #6b4bb8; --life: #24804a; --screen: #bf4f1a; --you: #b0392f; --shared: #4f5560; --news: #2563a8; --orders: #c4501a;
   font-family: "Barlow", "Segoe UI", system-ui, sans-serif; }
@@ -23,116 +23,114 @@
 .office polygon.news, .office text.news { fill: var(--news); }
 .office path.orders { stroke: var(--orders); fill: none; stroke-width: 1.8; }
 .office polygon.orders, .office text.orders { fill: var(--orders); }
-</style><rect class="paper" width="760" height="1004" rx="8"/><text x="236" y="40" font-size="17" font-weight="650">You connect your agents</text>
-<path class="rule" d="M30 100 V990"/>
+</style><rect class="paper" width="760" height="972" rx="8"/><text x="236" y="40" font-size="17" font-weight="650">You connect your agents</text>
+<path class="rule" d="M30 100 V958"/>
 <g transform="translate(34 92) rotate(-52)">
 <text x="0" y="0" font-size="11.5" class="dim">T3 Code</text>
 </g>
-<path class="rule" d="M55 100 V990"/>
+<path class="rule" d="M55 100 V958"/>
 <g transform="translate(59 92) rotate(-52)">
 <text x="0" y="0" font-size="11.5" class="dim">T3 adapter</text>
 </g>
-<path class="rule" d="M80 100 V990"/>
+<path class="rule" d="M80 100 V958"/>
 <g transform="translate(84 92) rotate(-52)">
 <text x="0" y="0" font-size="11.5" class="dim">Services</text>
 </g>
-<path class="rule" d="M105 100 V990"/>
+<path class="rule" d="M105 100 V958"/>
 <g transform="translate(109 92) rotate(-52)">
 <text x="0" y="0" font-size="11.5" class="dim">Gateway</text>
 </g>
-<path class="rule" d="M130 100 V990"/>
+<path class="rule" d="M130 100 V958"/>
 <g transform="translate(134 92) rotate(-52)">
 <text x="0" y="0" font-size="11.5" class="dim">Link</text>
 </g>
-<path class="rule" d="M155 100 V990"/>
+<path class="rule" d="M155 100 V958"/>
 <g transform="translate(159 92) rotate(-52)">
 <text x="0" y="0" font-size="11.5" class="dim">Simulation</text>
 </g>
-<path class="rule" d="M180 100 V990"/>
+<path class="rule" d="M180 100 V958"/>
 <g transform="translate(184 92) rotate(-52)">
 <text x="0" y="0" font-size="11.5" class="dim">See and hear</text>
 </g>
-<path class="rule" d="M205 100 V990"/>
+<path class="rule" d="M205 100 V958"/>
 <g transform="translate(209 92) rotate(-52)">
 <text x="0" y="0" font-size="11.5" class="dim">You</text>
 </g>
-<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M205 126 C205 164.5 180 164.5 180 203"/>
-<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M180 203 C180 241.5 80 241.5 80 280"/>
-<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M80 280 C80 310.5 55 310.5 55 341"/>
-<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M55 341 C55 371.5 55 371.5 55 402"/>
-<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M55 402 C55 440.5 80 440.5 80 479"/>
-<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M80 479 C80 517.5 80 517.5 80 556"/>
-<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M80 556 C80 586.5 105 586.5 105 617"/>
-<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M105 617 C105 655.5 155 655.5 155 694"/>
-<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M155 694 C155 732.5 180 732.5 180 771"/>
-<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M180 771 C180 809.5 205 809.5 205 848"/>
-<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M205 848 C205 886.5 155 886.5 155 925"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M205 126 C205 156.5 180 156.5 180 187"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M180 187 C180 225.5 80 225.5 80 264"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M80 264 C80 294.5 55 294.5 55 325"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M55 325 C55 355.5 55 355.5 55 386"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M55 386 C55 424.5 80 424.5 80 463"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M80 463 C80 493.5 80 493.5 80 524"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M80 524 C80 554.5 105 554.5 105 585"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M105 585 C105 623.5 155 623.5 155 662"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M155 662 C155 700.5 180 700.5 180 739"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M180 739 C180 777.5 205 777.5 205 816"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M205 816 C205 854.5 155 854.5 155 893"/>
 <circle class="you" cx="205" cy="126" r="9.5"/>
 <text x="205" y="130" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">1</text>
 <text x="236" y="130" font-size="13" class="you" font-weight="650">You</text>
-<text x="236" y="146" font-size="13">On the first day the office is empty. Walk up to a locked door, or sit down at the</text>
-<text x="236" y="162" font-size="13">computer on an empty desk.</text>
-<text x="236" y="177" font-size="10.5" class="mono dim">web/src/simulation/officeSimulation.ts  withinReach</text>
-<circle class="screen" cx="180" cy="203" r="9.5"/>
-<text x="180" y="207" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">2</text>
-<text x="236" y="207" font-size="13" class="screen" font-weight="650">Connect screen</text>
-<text x="236" y="223" font-size="13">Offers the T3 Code on this computer with one click. For another computer, run “t3</text>
-<text x="236" y="239" font-size="13">pair” over there and paste its link.</text>
-<text x="236" y="254" font-size="10.5" class="mono dim">web/src/ui/connect/connectScreen.tsx  ConnectScreen</text>
-<circle class="service" cx="80" cy="280" r="9.5"/>
-<text x="80" y="284" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">3</text>
-<text x="236" y="284" font-size="13" class="service" font-weight="650">Actions</text>
-<text x="236" y="300" font-size="13">Writes down that you connected it. A link stays out of the log.</text>
-<text x="236" y="315" font-size="10.5" class="mono dim">server/src/actions/officeActions.ts  run</text>
-<circle class="adapter" cx="55" cy="341" r="9.5"/>
-<text x="55" y="345" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">4</text>
-<text x="236" y="345" font-size="13" class="adapter" font-weight="650">T3 adapter</text>
-<text x="236" y="361" font-size="13">On this computer, T3's command line makes a key for the office.</text>
-<text x="236" y="376" font-size="10.5" class="mono dim">server/src/sources/t3/officeKey.ts  makeKey</text>
-<circle class="adapter" cx="55" cy="402" r="9.5"/>
-<text x="55" y="406" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">5</text>
-<text x="236" y="406" font-size="13" class="adapter" font-weight="650">T3 adapter</text>
-<text x="236" y="422" font-size="13">With a link, trades the code in it for such a key. Either way the key stays in</text>
-<text x="236" y="438" font-size="13">.local.</text>
-<text x="236" y="453" font-size="10.5" class="mono dim">server/src/sources/t3/pairing.ts  redeem</text>
-<circle class="service" cx="80" cy="479" r="9.5"/>
-<text x="80" y="483" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">6</text>
-<text x="236" y="483" font-size="13" class="service" font-weight="650">Room</text>
-<text x="236" y="499" font-size="13">Gives the team the side of the door or desk you used, if nobody has it. It is theirs</text>
-<text x="236" y="515" font-size="13">for good.</text>
-<text x="236" y="530" font-size="10.5" class="mono dim">server/src/room/roomService.ts  halfFor</text>
-<circle class="service" cx="80" cy="556" r="9.5"/>
-<text x="80" y="560" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">7</text>
-<text x="236" y="560" font-size="13" class="service" font-weight="650">Switchboard</text>
-<text x="236" y="576" font-size="13">Plugs in the new team. From now on the roster follows its agents too.</text>
-<text x="236" y="591" font-size="10.5" class="mono dim">server/src/agents/switchboard.ts  open</text>
-<circle class="line" cx="105" cy="617" r="9.5"/>
-<text x="105" y="621" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">8</text>
-<text x="236" y="621" font-size="13" class="line" font-weight="650">Gateway</text>
-<text x="236" y="637" font-size="13">Sends them to the page like all others. Each agent, note and paper says which</text>
-<text x="236" y="653" font-size="13">computer it belongs to.</text>
-<text x="236" y="668" font-size="10.5" class="mono dim">server/src/gateway/officeSocket.ts  subscriptions</text>
-<circle class="life" cx="155" cy="694" r="9.5"/>
-<text x="155" y="698" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">9</text>
-<text x="236" y="698" font-size="13" class="life" font-weight="650">Team halves</text>
-<text x="236" y="714" font-size="13">Knows whose side is whose. While there is only one team, everybody sits wherever</text>
-<text x="236" y="730" font-size="13">they like, their own side first.</text>
-<text x="236" y="745" font-size="10.5" class="mono dim">web/src/simulation/teamHalves.ts  halfOf</text>
-<circle class="screen" cx="180" cy="771" r="9.5"/>
-<text x="180" y="775" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">10</text>
-<text x="236" y="775" font-size="13" class="screen" font-weight="650">View</text>
-<text x="236" y="791" font-size="13">Unlocks the door and puts the name of the team over it. With two teams it is on the</text>
-<text x="236" y="807" font-size="13">floor as well.</text>
-<text x="236" y="822" font-size="10.5" class="mono dim">web/src/wiring/teams.ts  showTheTeams</text>
-<circle class="you" cx="205" cy="848" r="9.5"/>
-<text x="205" y="852" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">11</text>
-<text x="236" y="852" font-size="13" class="you" font-weight="650">You</text>
-<text x="236" y="868" font-size="13">See them walk in, and talk to them. Every ask goes to the computer its agent works</text>
-<text x="236" y="884" font-size="13">on.</text>
-<text x="236" y="899" font-size="10.5" class="mono dim">server/src/agents/switchboard.ts  toAgent</text>
-<circle class="life" cx="155" cy="925" r="9.5"/>
-<text x="155" y="929" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">12</text>
-<text x="236" y="929" font-size="13" class="life" font-weight="650">Team halves</text>
-<text x="236" y="945" font-size="13">When that computer sleeps, its people do too, and their side goes dark until it</text>
-<text x="236" y="961" font-size="13">wakes.</text>
-<text x="236" y="976" font-size="10.5" class="mono dim">web/src/simulation/teamHalves.ts  isAwake</text></svg>
+<text x="236" y="146" font-size="13">The office is empty the first time. Walk up to a locked door or an empty desk.</text>
+<text x="236" y="161" font-size="10.5" class="mono dim">web/src/simulation/officeSimulation.ts  withinReach</text>
+<circle class="screen" cx="180" cy="187" r="9.5"/>
+<text x="180" y="191" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">2</text>
+<text x="236" y="191" font-size="13" class="screen" font-weight="650">Connect screen</text>
+<text x="236" y="207" font-size="13">One click connects T3 Code on this computer. For another computer, run “t3 pair”</text>
+<text x="236" y="223" font-size="13">over there and paste the link.</text>
+<text x="236" y="238" font-size="10.5" class="mono dim">web/src/ui/connect/connectScreen.tsx  ConnectScreen</text>
+<circle class="service" cx="80" cy="264" r="9.5"/>
+<text x="80" y="268" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">3</text>
+<text x="236" y="268" font-size="13" class="service" font-weight="650">Actions</text>
+<text x="236" y="284" font-size="13">Logs that you connected it. The link itself doesn't go in the log.</text>
+<text x="236" y="299" font-size="10.5" class="mono dim">server/src/actions/officeActions.ts  run</text>
+<circle class="adapter" cx="55" cy="325" r="9.5"/>
+<text x="55" y="329" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">4</text>
+<text x="236" y="329" font-size="13" class="adapter" font-weight="650">T3 adapter</text>
+<text x="236" y="345" font-size="13">For this computer, T3's command line makes a key for the office.</text>
+<text x="236" y="360" font-size="10.5" class="mono dim">server/src/sources/t3/officeKey.ts  makeKey</text>
+<circle class="adapter" cx="55" cy="386" r="9.5"/>
+<text x="55" y="390" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">5</text>
+<text x="236" y="390" font-size="13" class="adapter" font-weight="650">T3 adapter</text>
+<text x="236" y="406" font-size="13">For another one, it trades the code in the link for a key. Either way the key stays</text>
+<text x="236" y="422" font-size="13">in .local.</text>
+<text x="236" y="437" font-size="10.5" class="mono dim">server/src/sources/t3/pairing.ts  redeem</text>
+<circle class="service" cx="80" cy="463" r="9.5"/>
+<text x="80" y="467" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">6</text>
+<text x="236" y="467" font-size="13" class="service" font-weight="650">Room</text>
+<text x="236" y="483" font-size="13">Gives the team the side you connected from, if it's free. They keep that side.</text>
+<text x="236" y="498" font-size="10.5" class="mono dim">server/src/room/roomService.ts  halfFor</text>
+<circle class="service" cx="80" cy="524" r="9.5"/>
+<text x="80" y="528" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">7</text>
+<text x="236" y="528" font-size="13" class="service" font-weight="650">Switchboard</text>
+<text x="236" y="544" font-size="13">Adds the new team. From now on the roster follows its agents too.</text>
+<text x="236" y="559" font-size="10.5" class="mono dim">server/src/agents/switchboard.ts  open</text>
+<circle class="line" cx="105" cy="585" r="9.5"/>
+<text x="105" y="589" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">8</text>
+<text x="236" y="589" font-size="13" class="line" font-weight="650">Gateway</text>
+<text x="236" y="605" font-size="13">Sends them to the page like everybody else. Every agent, note and recommendation</text>
+<text x="236" y="621" font-size="13">says which computer it's from.</text>
+<text x="236" y="636" font-size="10.5" class="mono dim">server/src/gateway/officeSocket.ts  subscriptions</text>
+<circle class="life" cx="155" cy="662" r="9.5"/>
+<text x="155" y="666" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">9</text>
+<text x="236" y="666" font-size="13" class="life" font-weight="650">Team halves</text>
+<text x="236" y="682" font-size="13">Knows which side belongs to who. If there's only one team they can sit anywhere, but</text>
+<text x="236" y="698" font-size="13">they fill up their own side first.</text>
+<text x="236" y="713" font-size="10.5" class="mono dim">web/src/simulation/teamHalves.ts  halfOf</text>
+<circle class="screen" cx="180" cy="739" r="9.5"/>
+<text x="180" y="743" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">10</text>
+<text x="236" y="743" font-size="13" class="screen" font-weight="650">View</text>
+<text x="236" y="759" font-size="13">Unlocks the door and puts the team's name over it. With two teams the names are on</text>
+<text x="236" y="775" font-size="13">the floor too.</text>
+<text x="236" y="790" font-size="10.5" class="mono dim">web/src/wiring/teams.ts  showTheTeams</text>
+<circle class="you" cx="205" cy="816" r="9.5"/>
+<text x="205" y="820" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">11</text>
+<text x="236" y="820" font-size="13" class="you" font-weight="650">You</text>
+<text x="236" y="836" font-size="13">Watch them walk in, and talk to them. Your messages go to whichever computer that</text>
+<text x="236" y="852" font-size="13">agent is on.</text>
+<text x="236" y="867" font-size="10.5" class="mono dim">server/src/agents/switchboard.ts  toAgent</text>
+<circle class="life" cx="155" cy="893" r="9.5"/>
+<text x="155" y="897" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">12</text>
+<text x="236" y="897" font-size="13" class="life" font-weight="650">Team halves</text>
+<text x="236" y="913" font-size="13">When that computer goes to sleep, its people do too, and their side is dark until it</text>
+<text x="236" y="929" font-size="13">wakes up.</text>
+<text x="236" y="944" font-size="10.5" class="mono dim">web/src/simulation/teamHalves.ts  isAwake</text></svg>

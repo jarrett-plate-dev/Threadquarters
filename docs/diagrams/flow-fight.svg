@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="office" viewBox="0 0 760 696" width="760" height="696" role="img" aria-label="Two of them settle it in the ring"><style>
+<svg xmlns="http://www.w3.org/2000/svg" class="office" viewBox="0 0 760 696" width="760" height="696" role="img" aria-label="Two agents get in the ring"><style>
 .office { --ink: #1f2126; --dim: #5d626b; --rule: #cfd2d8; --paper: #fbfaf6; --card: #ffffff;
   --outside: #6d737d; --adapter: #a86a0c; --service: #2563a8; --line: #6b4bb8; --life: #24804a; --screen: #bf4f1a; --you: #b0392f; --shared: #4f5560; --news: #2563a8; --orders: #c4501a;
   font-family: "Barlow", "Segoe UI", system-ui, sans-serif; }
@@ -23,7 +23,7 @@
 .office polygon.news, .office text.news { fill: var(--news); }
 .office path.orders { stroke: var(--orders); fill: none; stroke-width: 1.8; }
 .office polygon.orders, .office text.orders { fill: var(--orders); }
-</style><rect class="paper" width="760" height="696" rx="8"/><text x="236" y="40" font-size="17" font-weight="650">Two of them settle it in the ring</text>
+</style><rect class="paper" width="760" height="696" rx="8"/><text x="236" y="40" font-size="17" font-weight="650">Two agents get in the ring</text>
 <path class="rule" d="M30 100 V682"/>
 <g transform="translate(34 92) rotate(-52)">
 <text x="0" y="0" font-size="11.5" class="dim">T3 Code</text>
@@ -66,45 +66,45 @@
 <circle class="you" cx="205" cy="126" r="9.5"/>
 <text x="205" y="130" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">1</text>
 <text x="236" y="130" font-size="13" class="you" font-weight="650">You</text>
-<text x="236" y="146" font-size="13">Press V or walk up to the poster, pick two agents, and write what they can't agree</text>
-<text x="236" y="162" font-size="13">on.</text>
+<text x="236" y="146" font-size="13">Press V or walk up to the poster, pick two agents, and type what they're fighting</text>
+<text x="236" y="162" font-size="13">about.</text>
 <text x="236" y="177" font-size="10.5" class="mono dim">web/src/ui/fight/fightScreen.tsx  FightScreen</text>
 <circle class="screen" cx="180" cy="203" r="9.5"/>
 <text x="180" y="207" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">2</text>
 <text x="236" y="207" font-size="13" class="screen" font-weight="650">Promoter</text>
-<text x="236" y="223" font-size="13">Makes two opinions out of “tabs or spaces”, so each corner has something to shout.</text>
+<text x="236" y="223" font-size="13">Splits “tabs or spaces” into two sides, so they each have something to yell.</text>
 <text x="236" y="238" font-size="10.5" class="mono dim">web/src/shared/disagreement.ts  sidesOf</text>
 <circle class="life" cx="155" cy="264" r="9.5"/>
 <text x="155" y="268" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">3</text>
 <text x="236" y="268" font-size="13" class="life" font-weight="650">Staff</text>
-<text x="236" y="284" font-size="13">Sends the two to the ring. Every other lead comes to watch.</text>
+<text x="236" y="284" font-size="13">Sends the two of them to the ring. All the other leads come watch.</text>
 <text x="236" y="299" font-size="10.5" class="mono dim">web/src/simulation/staff.ts  callFight</text>
 <circle class="life" cx="155" cy="325" r="9.5"/>
 <text x="155" y="329" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">4</text>
 <text x="236" y="329" font-size="13" class="life" font-weight="650">Blows</text>
-<text x="236" y="345" font-size="13">Draws the winner by lot before the bell, and plans every punch and kick so that it</text>
-<text x="236" y="361" font-size="13">comes out that way.</text>
+<text x="236" y="345" font-size="13">Picks a random winner before the bell, then plans every punch and kick so it ends</text>
+<text x="236" y="361" font-size="13">that way.</text>
 <text x="236" y="376" font-size="10.5" class="mono dim">web/src/simulation/blows.ts  planBlows</text>
 <circle class="life" cx="155" cy="402" r="9.5"/>
 <text x="155" y="406" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">5</text>
 <text x="236" y="406" font-size="13" class="life" font-weight="650">Footwork</text>
-<text x="236" y="422" font-size="13">Brings the two so close that each blow arrives, and leaves whoever loses room to</text>
-<text x="236" y="438" font-size="13">fall.</text>
+<text x="236" y="422" font-size="13">Moves them close enough for each hit to land, and makes sure whoever loses has room</text>
+<text x="236" y="438" font-size="13">to fall.</text>
 <text x="236" y="453" font-size="10.5" class="mono dim">web/src/simulation/footwork.ts  footworkFor</text>
 <circle class="screen" cx="180" cy="479" r="9.5"/>
 <text x="180" y="483" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">6</text>
 <text x="236" y="483" font-size="13" class="screen" font-weight="650">View and sound</text>
-<text x="236" y="499" font-size="13">The table sinks into the floor and a ring lands on it. Bell, POW, a crowd that</text>
-<text x="236" y="515" font-size="13">cheers, confetti.</text>
+<text x="236" y="499" font-size="13">The table sinks into the floor and a ring drops on top of it. Then a bell, a POW, a</text>
+<text x="236" y="515" font-size="13">cheering crowd and confetti.</text>
 <text x="236" y="530" font-size="10.5" class="mono dim">web/src/view/room/ring.ts  update</text>
 <circle class="life" cx="155" cy="556" r="9.5"/>
 <text x="155" y="560" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">7</text>
 <text x="236" y="560" font-size="13" class="life" font-weight="650">Staff</text>
-<text x="236" y="576" font-size="13">The count is over. Everybody goes back to what they were doing.</text>
+<text x="236" y="576" font-size="13">Once the count is over, everybody goes back to what they were doing.</text>
 <text x="236" y="591" font-size="10.5" class="mono dim">web/src/simulation/staff.ts  endFight</text>
 <circle class="you" cx="205" cy="617" r="9.5"/>
 <text x="205" y="621" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">8</text>
 <text x="236" y="621" font-size="13" class="you" font-weight="650">You</text>
-<text x="236" y="637" font-size="13">See who was right, and ask for a rematch. None of it left the page: no log, no</text>
-<text x="236" y="653" font-size="13">server, no agent.</text>
+<text x="236" y="637" font-size="13">See who was right, and ask for a rematch. None of this leaves the page, so there's</text>
+<text x="236" y="653" font-size="13">nothing in the log and the agents don't know.</text>
 <text x="236" y="668" font-size="10.5" class="mono dim">web/src/ui/fight/fightCard.tsx  FightCard</text></svg>

@@ -1,282 +1,219 @@
 # Agent Office
 
-A top-down office where your coding agents are people. You walk around, see who is working and on what, answer whoever needs you, and put new agents to work from a whiteboard. T3 Code is the first tool it knows.
+I run my coding agents in [T3 Code](https://t3.codes) and I wanted to actually watch them work, so I built them an office. Every thread gets its own person at a desk. I can walk around, see what everybody's doing, answer whoever's stuck, and start new agents from a whiteboard. I can also drop kick them through a wall.
 
-![The office at night: the Windows team on the left, the Mac team on the right, a library, a workshop and a lab in front](docs/office.png)
+![The office with a Windows team on the left and a Mac team on the right](docs/office.png)
 
-It runs on your own computer, in your browser, and needs no account of its own.
+It runs on your own computer, in your browser. T3 Code is the only thing it works with right now.
 
-## Start
+## Getting started
 
-You need three things on your computer:
+You need:
 
 - [Node](https://nodejs.org) 24 or newer
 - [Git](https://git-scm.com)
-- [T3 Code](https://t3.codes), opened at least once
+- [T3 Code](https://t3.codes), and you have to have opened it at least once
 
-**1. Get the project.** In a terminal:
+Then run this in a terminal:
 
 ```
 git clone https://github.com/jarrett-plate-dev/agent-office.git
 cd agent-office
-```
-
-**2. Open the office.**
-
-```
 npm start
 ```
 
-The first time this takes a little longer, because it fetches what it needs. When it says `Agent Office: http://127.0.0.1:4180`, open that address in your browser. The office stays open as long as the terminal does; Ctrl + C closes it.
+The first time takes a little longer because it has to install everything. When you see `Agent Office: http://127.0.0.1:4180`, open that in your browser. Leave the terminal open while you use it. Ctrl + C shuts it down.
 
-**3. Look around.** You stand in an empty office. Nobody works here yet, and both doors are locked.
+You start out in an empty office with both doors locked.
 
-![The first day: an empty office, with a locked door at each end of the back wall](docs/first-day.png)
+![What you see the first time you open it](docs/first-day.png)
 
-Walk with W, A, S and D or the arrow keys. The mouse wheel takes you closer or further away.
+Walk around with WASD or the arrow keys, and zoom with the mouse wheel. To get your agents in, make sure T3 Code is open, then click on one of the doors or walk up to it and press E. The empty desks work too. You'll get this:
 
-**4. Let your agents in.** Keep T3 Code open. Click on a door or on any empty desk, or walk there and press E. This opens:
+![The connect screen](docs/connect.png)
 
-![Connecting: you at a desk, with a button for this computer and a box for the pairing link of another one](docs/connect.png)
+If T3 Code is on the same computer, just hit the red button. There's no code to copy. If it's on a different computer you need a pairing link, and I explain that [further down](#connecting-another-computer).
 
-| Your agents are | Do this |
+Your agents walk in and sit down on the side you picked. The other side is for a second computer. I've got my Windows PC on one side and my Mac on the other.
+
+After that it's just `npm start`, it stays connected. T3 Code makes you connect again after 90 days, and the office will tell you when that happens. To get a newer version, run `git pull` and start it again.
+
+If you want to mess around with it before connecting anything, run `npm run demo`. That fills the office with fake agents. `npm run demo -- empty` starts you in the empty office instead, so you can try connecting too.
+
+### What it has access to
+
+When you connect, T3 Code gives the office a key that can read and control your threads. That's all the key can do. The office only listens on your own computer, so nobody else can get to it. The only way in from another device is if you set it up [for your phone](#on-your-phone), and even then it only lets you in.
+
+Your keys, notes and history are saved in the `.local` folder. Git ignores that folder, so you won't push it by accident.
+
+### If something's not working
+
+| What you see | What to do |
 |---|---|
-| On this computer | Click the red button, **Connect T3 Code on** and the name of your system. That's all: no code and no link |
-| On another computer | Run the command it shows over there, and paste the pairing link that comes out. Both computers need Tailscale: [all steps](#the-agents-of-another-computer) |
+| `npm` isn't recognized or can't be found | Install [Node](https://nodejs.org) and open a new terminal |
+| "Running scripts is disabled on this system" | That's PowerShell. Use `npm.cmd start` instead |
+| "Agent Office needs Node 24 or newer" | Update [Node](https://nodejs.org) and open a new terminal |
+| "Port 4180 is taken" | You probably already have the office open in another terminal. If something else is using the port, pick a different one: `$env:OFFICE_PORT=4181; npm start` in PowerShell, or `OFFICE_PORT=4181 npm start` on a Mac |
+| "Can't find T3 Code on this computer" | Open the T3 Code app once and try again |
+| "The people in agent-office-people don't fit" | Your [custom people](#using-different-people) are too old for this version. Delete that folder and the zip, then start it again |
 
-Your agents come in through the door and sit down on that side of the room. The other side stays free for a second computer, if you have one.
+I built this on Windows and that's where I use it, with T3 Code 0.1.16. It should work on Mac and Linux too, but I haven't tried running it there.
 
-T3 Code makes a key for the office, which can read and steer your threads and nothing else. It lasts 90 days. After that the office says so, and one click makes a new one.
+## What you can do in there
 
-From now on `npm start` is all you need: the office stays connected. For a newer version, run `git pull` first.
+Press H in the office to see all the keys.
 
-### Just looking
+Walk up to somebody to hear what they're saying, and press E or click on them to open the thread. You can read it and reply right there. If they're in the middle of something your message still goes straight in, same as in T3 Code. Their helpers get separate pages so they don't clutter up the conversation.
 
-`npm run demo` opens the office with two pretend teams, without T3 Code. Nothing in them is real, so you can try everything out. `npm run demo -- empty` starts it on the first day, to try connecting too.
+![Talking to an agent at their desk](docs/desk.png)
 
-### What stays on your computer
+The rest of the room:
 
-The office only listens on your own computer. The one way in from outside is for [your own phone](#on-your-phone), and only if you set it up. Everything of yours is in the folder `.local/`: your keys, the log, your notes and the filing cabinet. Git leaves that folder alone, so it never ends up on GitHub, also when you share your copy.
+- The whiteboard has a sticky note for every thread. You can move them around, archive them, or write a new one and start an agent on it.
+- When an agent finishes and recommends something, it ends up in the filing cabinet so you can go through it later.
+- The big table is for meetings.
+- The logbook has everything that happened and everything you did.
+- The clock is a focus timer. The office won't ding at you while it's running.
+- There's a radio by the couch. It gets quieter when you walk away or when somebody needs you.
 
-### If it doesn't work
+These keys work from anywhere:
 
-| You see | Do this |
+| Key | What it does |
 |---|---|
-| `npm` isn't recognized, or not found | Install [Node](https://nodejs.org), then open a new terminal |
-| “Running scripts is disabled on this system” | Windows PowerShell does that. Type `npm.cmd start` instead |
-| “Agent Office needs Node 24 or newer” | Get the newest from [nodejs.org](https://nodejs.org), then open a new terminal |
-| “Port 4180 is taken” | The office is already open in another terminal. If something else uses that port, take another one: `$env:OFFICE_PORT=4181; npm start` in PowerShell, `OFFICE_PORT=4181 npm start` on a Mac |
-| “Can't find T3 Code on this computer” | Open T3 Code's own app once, then try again |
-| “The people in agent-office-people don't fit” | You use [people of your own](#other-people), and they are too old for this version. Take that folder and its zip away, and start again |
+| N | Go to whoever's been waiting on you the longest |
+| Q | Write a quick note for the board |
+| T | Focus timer |
+| L | Radio |
+| O | Shop |
+| X | Use whatever's next to you, or pet the dog |
+| M | Mute |
 
-It was built and is used on Windows, with T3 Code 0.1.16. It should run on a Mac and on Linux too, but nobody has tried that yet.
+You can usually tell how things are going by looking around:
 
-## In the office
-
-| Where | What you do there |
+| If they're | It means |
 |---|---|
-| A desk | Walk up to it to overhear people. Press E, or click on somebody, for the conversation live, and to ask or answer. It reads like the thread in T3 Code: only you and the lead, with what it mentioned on the way folded away. A button shows its helpers, each on a page of their own. Your own words are on the left, the agent's on the right. A message to somebody who is busy goes straight in, as in T3 Code, and they pick it up at their next step. |
-| The big table | Call everybody or one team to a [meeting](#meetings). |
-| Whiteboard | You see it with your own eyes. Drag notes between columns, archive them, write new ones, start an agent on one. |
-| Filing cabinet | Recommendations and open decisions from agents' final replies: go ahead, put on the board, or dismiss. |
-| Logbook, on its stand | Every change and everything you did, kept for good. |
-| The clock | Your focus timer: how long, what for, and who needed you in the meantime. The office doesn't ring for you while you focus. |
-| The radio, by the couch | A button for each mood, and a search for any other station. It gets quieter as you walk away, and turns itself down when somebody needs you. |
-| The poster, by the couch | [Fight night](#jokes). |
-| The sign, in front | [The shop](#coins-and-the-shop). |
-| Beds, bookcases, benches, the punching bag and so on | Press X to use one yourself. |
-| The doors | One for each team. The sign above says how it's going there. Click on a locked one, or press E there, to connect a computer. Then its team comes in. |
-| An empty desk | While a side of the room has no team yet, you can connect one at any free computer there, the same way as at its door. |
+| In the library | They're looking something up |
+| In the workshop | They're changing files or running a build |
+| In the lab | They're testing |
+| Typing at their desk | They're working on something else, or thinking |
+| Walking a note to the board | They need you. Orange is a question, green is finished, red is a failure |
+| Holding a hand up | They're still waiting on an answer, or stuck on an error |
+| Yelling at their screen | Something just failed |
+| Leaning back | They're done and waiting for you to check it |
+| In bed | They haven't had anything to do for 20 minutes |
+| Asleep at their desk with the lights off | The office can't reach that computer |
 
-What people do tells you how it's going:
+New agents come in through the door. So do helpers, and they go to the desk of whoever called them. If you see somebody at the punching bag or the water cooler, that's just for looks. They're still working.
 
-| You see | It means |
+If you're gone for more than half an hour, you get a short list of what you missed when you come back.
+
+### The whiteboard
+
+Moving an agent's note does this in T3 Code:
+
+| Move it to | What happens |
 |---|---|
-| At a bookcase, or reading at a study desk | Looking something up |
-| Sawing, welding or hammering in the workshop | Building: changing files, running a build |
-| With a flask or a microscope in the lab, or at the test chamber | Testing |
-| Typing at their own desk | Working on something else, or thinking |
-| Walking to the board with a note | Needs you: orange for a question, green for finished work, red for a failure |
-| A raised hand | The question or the failure is still open |
-| Yelling at the screen | It just failed |
-| Leaning back | Finished, waiting for you to look |
-| At the punching bag, the drawers or the water cooler | A short break. Their work goes on |
-| In bed | Finished or idle for more than twenty minutes |
-| Crouching at the filing cabinet | Filing its recommendations |
-| Somebody asleep, on a dark side of the room | Their computer can't be reached |
-| Somebody coming in through a door | A new agent, or a helper on the way to its lead's desk |
-| Standing at the lead's desk, talking | A helper is done and reports before leaving |
-
-How many are looking something up, building and testing is on the floor of each area, and in the corner of the screen.
-
-You hear steps, doors and drawers from where you stand, and a chime when somebody starts to need you, also from another tab. M turns the sound off.
-
-The office remembers how close you were, and next time you start from there.
-
-These work from anywhere; H shows all keys:
-
-| Key | Does |
-|---|---|
-| N | Goes to the agent who has needed you longest, and then to the next |
-| Q | A quick note for the board |
-| T | The focus timer. It runs on when you close the page, and your phone shows the same time |
-| L | The radio |
-| O | The shop |
-| X | Uses whatever you stand at, or strokes a pet |
-
-![At a desk: what you asked, the answer with a picture in it, and a box to write back](docs/desk.png)
-
-### Pictures
-
-A picture you sent along in T3 Code, or one an agent shows you, stands in the conversation. Click on it to see it large. When an agent on another computer only names a file over there, you see its name.
-
-### Talking instead of typing
-
-Press **Talk** under the message box or on a new note, or Ctrl + Shift + D, and say it. The words appear while you talk. Press Stop to read them over, or Enter to send them right away.
-
-T3 Code on this PC writes it down, with a voice model that runs right here, so your voice doesn't go to the internet. It needs that model once: in T3 Code, open Settings, then Voice, and download a local one. The usual one, Parakeet Unified English, only knows English. The first time, your browser asks whether the office may use the microphone.
-
-### Notes on the board
-
-What moving an agent's note does in T3 Code:
-
-| To | Effect |
-|---|---|
-| Completed today | Settles the thread: you approve the work |
-| Needs you, from a completed column | Opens it again |
-| Backlog | Nothing in T3 Code. The office sets it aside until the agent does something new |
-| In progress | Opens the conversation, so you can say what to do next |
+| Completed today | Settles the thread, so you're signing off on the work |
+| Needs you | Opens it back up |
+| Backlog | Nothing in T3 Code. It just sits there until the agent does something new |
+| In progress | Opens the conversation so you can tell them what's next |
 | Archive | Archives the thread |
 
-On a new note you pick the project, which also says which team it is for, and, if you like, how the agent should work:
-
-| Choice | When you leave it alone |
-|---|---|
-| Model and effort | T3 Code's own choice for that project |
-| Project folder, or a worktree of its own from a branch you pick | The project folder |
-| Name of the new branch | It gets a name by itself |
-
-Start an agent on it right away, or keep it for later. The choice stays with the note, so moving it to In progress starts the thread the way you wanted.
+When you write a new note you pick the project. You can also pick the model, the effort, and whether it gets its own worktree. If you don't, it uses whatever T3 Code would. Start it right away or leave it on the board for later.
 
 ### Meetings
 
-![A meeting: everybody at the table, and their reports beside it](docs/meeting.png)
+![Everybody at the table](docs/meeting.png)
 
-Press E at the big table and call everybody, or only one team. One after another they tell you where they are at, what they are working on, how much is left and what slowed them down. It is read from their work, so it's free and interrupts nobody.
+Press E at the big table and call everybody, or just one team. They go around and tell you what they're working on, how much is left and what slowed them down. That comes from what's already in their threads, so it doesn't cost anything or interrupt them. How much is left is a guess.
 
-How much is left is an estimate, from an agent's own to-do list or from how long it took before. When there is nothing to go by, it says so.
+If you want to hear it from the agent, hit "Ask them". That opens a side chat so they can keep working, but it does use a short turn for each agent.
 
-**Ask them** lets an agent answer in its own words. That happens in a side chat, so its work goes on, but it does cost a short turn for each agent you ask.
+### Talking instead of typing
 
-### While you were away
+Hit Talk or press Ctrl + Shift + D and just say it. Press Enter to send it, or Stop if you want to read it first.
 
-Come back after more than half an hour, on any device, and a short list tells you who has a question, who got stuck, who finished and what is new. A click takes you there.
+This uses the voice model in T3 Code on your own computer, so your voice doesn't get sent anywhere online. You have to download one first, in T3 Code under Settings > Voice. The default one is Parakeet, and it only does English.
 
-## Make yourself at home
+## The dumb stuff
 
-- **Move the furniture.** Walk up to a desk, the couch, a plant or anything else that stands loose and press G. It comes along with you; R turns it. Green means it can stay there, so press E. Red means something is in the way, or somebody couldn't get to a chair any more.
-- **Kick somebody out.** Stand next to an agent and press F. They leave through the wall or a window, or hit the whiteboard, and are back on their chair in a moment. Their work goes on as if nothing happened: T3 Code never hears of it.
-- **Kick the wall**, with nobody around.
-- **Repair it.** Walk to the hole and press R. H has a button for all of them at once, and one that puts all furniture back.
+None of this touches your real agents. They have no idea it's happening.
 
-The office keeps your furniture and the holes until you change them.
+![Two agents fighting about tabs or spaces](docs/fight.png)
 
-### Coins and the shop
-
-![The shop, and the office with some of it bought](docs/shop.png)
-
-Your agents earn coins, and you spend them. It's play money, for nothing but fun.
-
-| What brings in coins | How many |
+| Key | What it does |
 |---|---|
-| An agent finishes a turn | 10, and one for each minute it worked, up to 60 |
-| You approve finished work | 40 |
-| A helper is done | 5 |
-| You focus | One a minute |
+| F | Kick somebody through the wall. They're back in their chair a second later. If nobody's around you kick the wall |
+| P | Pull out a pistol, and F shoots it. Turns out they're all robots |
+| C | Grab somebody's computer, and F throws it. Try it next to a window |
+| B | Set a desk on fire. R puts it out |
+| V | Fight night. Pick two agents and something for them to argue about |
+| G | Pick up furniture and move it. R turns it, E puts it down |
+| R | Fix the wall you just broke |
 
-Walk up to the sign or press O. There is a break room and a garden to build on, furniture they really use, from a treadmill to a golden toilet, five pets, and floors, walls, carpets and desks in other looks. What you bought stays yours, and a look can always be changed back.
+![A desk on fire](docs/fire.png)
 
-In the middle of the workshop they build a rocket. A thousand coins earned, and it takes off.
+Agents also earn coins when they finish something, and you get some for signing off on work and for focus time. You can spend them in the shop on a break room, a garden, pets, a golden toilet, stuff like that. It's all play money.
 
-### Jokes
+![The shop](docs/shop.png)
 
-![Two agents in the ring about tabs or spaces, and everybody around it](docs/fight.png)
+There's a rocket in the workshop too. It takes off every time you've earned another 1,000 coins.
 
-| Key | Does |
-|---|---|
-| P | Takes out your pistol, F fires. Whoever you hit turns out to be a robot, falls to pieces and starts up again on their chair |
-| C | Grabs somebody's computer, and F throws it. Best at a window |
-| B | Sets a desk on fire. It spreads, people panic, and R puts it out. Otherwise the sprinklers do |
-| V | Fight night: pick two agents and what they can't agree on. They really go at it, and the winner is drawn by lot |
+## Connecting another computer
 
-![A burning desk, and you next to it](docs/fire.png)
+I use this for my Mac. Its agents show up in the same room, on their own side.
 
-The real agents never notice any of this, and none of it is in the logbook.
-
-## The agents of another computer
-
-The agents of T3 Code on your Mac, or any other computer of yours, work in the same room, on their own side and with their own door. They share the board, the cabinet and the logbook. Once for each computer:
-
-1. Both computers have to be in your Tailscale network. If your policy limits what devices may reach, allow `tcp:443` from this PC to the other computer.
-2. On the other computer, with T3 Code open, run
+1. Put both computers on [Tailscale](https://tailscale.com). If you have access rules set up there, let the computer with the office on it reach the other one on `tcp:443`.
+2. Open T3 Code on the other computer and run this in a terminal there:
 
    ```
    t3 pair --tailscale --scope orchestration:read --scope orchestration:operate --label Agent-Office
    ```
 
-3. In the office, click on the locked door or on an empty desk beside it, or walk there and press E. You also get there with H and “Connect another computer”. Paste the pairing link that the command printed, and give that computer a name for the sign over its door. The link works once, for five minutes.
+3. Click on the locked door in the office and paste in the link you got. Give the computer a name and connect it. The link only works once and it expires after five minutes.
 
-If `t3 pair` says that port 443 already serves something else, another app on that computer uses it. Leave that app alone, add `--tailscale-serve-port 4443` to the command, and allow `tcp:4443` in step 1 instead.
+If it says port 443 is already being used, add `--tailscale-serve-port 4443` to the command and allow `tcp:4443` instead. I had to do that on my Mac.
 
-T3 Code gives such a key for 30 days. After that the office says so, and you do steps 2 and 3 again. When the other computer is asleep, its side of the room goes dark, and the office keeps trying until it wakes.
-
-## Other people
-
-Six people come with the project. If you have others, the office takes those instead: put `agent-office-people.zip` next to this README, without unzipping it, and run `npm start` again.
-
-```
-agent-office/
-├── agent-office-people.zip    <- here
-├── docs/
-├── packages/
-├── package.json
-└── README.md
-```
-
-To go back, take the zip and the folder `agent-office-people` away. How to make people of your own: [Assets](docs/ASSETS.md).
+T3 Code only lets this one last 30 days, then you do steps 2 and 3 again. If the other computer goes to sleep, its side of the room goes dark until it's back.
 
 ## On your phone
 
-Through [Tailscale](https://tailscale.com), so nothing is open to the internet. Once, on this PC:
+This goes through [Tailscale](https://tailscale.com) too, so you're not opening anything up to the internet. Run this once on the computer the office is on:
 
 ```
 tailscale serve --bg --https=4180 http://127.0.0.1:4180
 ```
 
-If your Tailscale policy limits what devices may reach, allow `tcp:4180` from your phone to this PC. Then start the office; it prints the address for your other devices. It lets you in when you are signed in to Tailscale as the owner of this PC, and nobody else.
+If you have access rules, let your phone reach this computer on `tcp:4180`. Then restart the office and it'll print the address to open on your phone. It only lets you in if you're signed in to Tailscale with the same account that owns the computer.
 
-Push with your thumb to walk, pinch to zoom, and tap on anything to use it. What has a key gets a button. On the board you swipe between columns and move a note with its Move menu.
+Drag with your thumb to walk, pinch to zoom, and tap on things to use them.
 
-If the office doesn't open there: Tailscale has to be on when the office starts, so start the office again. `tailscale serve --https=4180 off` closes this way in.
+If it won't load, make sure Tailscale was already running when you started the office. To turn it off again, run `tailscale serve --https=4180 off`.
 
-## Working on it
+## Using different people
 
-After the first `npm start`:
+If you have an `agent-office-people.zip`, put it in this folder next to the README and run `npm start` again. You don't have to unzip it. To go back to the normal ones, delete the zip and the `agent-office-people` folder.
+
+If you want to make your own, look at [docs/ASSETS.md](docs/ASSETS.md).
+
+## Working on the code
+
+Run `npm start` once first so everything's installed.
 
 ```
-npm run dev:demo  # server with the pretend teams, restarts on changes (npm run dev for the real one)
-npm run dev:web   # the page on http://localhost:5180, updates as you type
+npm run dev:demo  # the server with fake agents, restarts when you change something
+npm run dev:web   # the page, on http://localhost:5180
 npm run check     # types and tests
-npm run docs      # draws the pictures in docs/diagrams again
+npm run docs      # redraws the diagrams
 ```
 
-| Page | About |
-|---|---|
-| [Architecture](docs/ARCHITECTURE.md) | The parts, drawn, and what each may use |
-| [Flows](docs/FLOWS.md) | Seventeen things that happen in the office, step by step through the code |
-| [Scripts](docs/SCRIPTS.md) | What each command and script does, and the settings |
-| [Assets](docs/ASSETS.md) | Every movement, where it comes from, and the terms |
+Use `npm run dev` instead of `dev:demo` if you want your real agents.
+
+- [Architecture](docs/ARCHITECTURE.md) is how it's put together
+- [Flows](docs/FLOWS.md) is what the code does when something happens in the office
+- [Scripts](docs/SCRIPTS.md) has the commands and settings
+- [Assets](docs/ASSETS.md) has the people, animations, furniture and sounds
 
 ## License
 
-[MIT](LICENSE): use it, change it and pass it on as you like, as long as the license text stays with it. The sounds and furniture are CC0 and the fonts are under the Open Font License, so they may go along: [who made what](docs/ASSETS.md#terms).
+[MIT](LICENSE), so do what you want with it. Just keep the license file in there. The sounds and furniture are CC0 and the fonts are Open Font License. The full list is [here](docs/ASSETS.md#terms).

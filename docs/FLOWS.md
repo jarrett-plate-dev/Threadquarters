@@ -1,40 +1,40 @@
-# How work goes through the office
+# What happens when
 
-Read from top to bottom. A step stands in the lane of the part that does it, and under it is the file and the function. The parts themselves are in [ARCHITECTURE.md](ARCHITECTURE.md).
+These show what the code does when something happens in the office. Read them top to bottom. The colored lines are the different parts of the app, and under each step is the file and function that does it. If you want to know what the parts are, that's in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 1. [An agent has a question for you](#an-agent-has-a-question-for-you)
-2. [You put an agent to work from the whiteboard](#you-put-an-agent-to-work-from-the-whiteboard)
-3. [An agent brings in helpers](#an-agent-brings-in-helpers)
+2. [You start an agent from the whiteboard](#you-start-an-agent-from-the-whiteboard)
+3. [An agent starts helpers](#an-agent-starts-helpers)
 4. [An agent finishes and recommends something](#an-agent-finishes-and-recommends-something)
 5. [You walk up to a desk to listen in](#you-walk-up-to-a-desk-to-listen-in)
 6. [An agent goes to the library, the workshop or the lab](#an-agent-goes-to-the-library-the-workshop-or-the-lab)
-7. [Somebody shows a picture](#somebody-shows-a-picture)
+7. [A picture shows up in a conversation](#a-picture-shows-up-in-a-conversation)
 8. [You talk instead of typing](#you-talk-instead-of-typing)
-9. [The office opens, or finds its way back](#the-office-opens-or-finds-its-way-back)
-10. [You come back after a while](#you-come-back-after-a-while)
+9. [The office starts or reconnects](#the-office-starts-or-reconnects)
+10. [You come back after being gone](#you-come-back-after-being-gone)
 11. [You call a meeting](#you-call-a-meeting)
 12. [You connect your agents](#you-connect-your-agents)
-13. [You focus for a while](#you-focus-for-a-while)
-14. [Somebody has had enough for a moment](#somebody-has-had-enough-for-a-moment)
-15. [The office earns, and you spend it](#the-office-earns-and-you-spend-it)
+13. [You start a focus timer](#you-start-a-focus-timer)
+14. [An agent takes a break](#an-agent-takes-a-break)
+15. [You earn coins and spend them](#you-earn-coins-and-spend-them)
 16. [You kick somebody through a wall](#you-kick-somebody-through-a-wall)
-17. [Two of them settle it in the ring](#two-of-them-settle-it-in-the-ring)
+17. [Two agents get in the ring](#two-agents-get-in-the-ring)
 
 ## An agent has a question for you
 
-Finished work and a failure go the same way, with a note in another colour. Somebody who failed yells at the screen first.
+Finished work and failures go the same way, just with a different color note. If it failed, they yell at the screen first.
 
 ![An agent has a question for you](diagrams/flow-needs-you.svg)
 
-## You put an agent to work from the whiteboard
+## You start an agent from the whiteboard
 
-Every action takes this road up to step 5. An ask goes from there straight to T3 Code; a decision about advice goes to the filing cabinet.
+Everything you do goes the same way up to step 5. After that, a message goes straight to T3 Code, and anything you decide about a recommendation goes to the filing cabinet.
 
-![You put an agent to work from the whiteboard](diagrams/flow-start-agent.svg)
+![You start an agent from the whiteboard](diagrams/flow-start-agent.svg)
 
-## An agent brings in helpers
+## An agent starts helpers
 
-![An agent brings in helpers](diagrams/flow-helpers.svg)
+![An agent starts helpers](diagrams/flow-helpers.svg)
 
 ## An agent finishes and recommends something
 
@@ -46,62 +46,62 @@ Every action takes this road up to step 5. An ask goes from there straight to T3
 
 ## An agent goes to the library, the workshop or the lab
 
-Reading costs nothing: it is the same feed the talk screen uses, and no agent is asked anything.
+This doesn't cost anything. It reads the same feed the conversation screen uses and never asks the agent.
 
 ![An agent goes to the library, the workshop or the lab](diagrams/flow-work.svg)
 
-## Somebody shows a picture
+## A picture shows up in a conversation
 
-The browser never sees a path on your disk and can't ask for one. It only gets a number for each picture.
+The browser never sees a file path from your computer and can't ask for one. All it gets is a number for each picture.
 
-![Somebody shows a picture](diagrams/flow-pictures.svg)
+![A picture shows up in a conversation](diagrams/flow-pictures.svg)
 
 ## You talk instead of typing
 
 ![You talk instead of typing](diagrams/flow-voice.svg)
 
-## The office opens, or finds its way back
+## The office starts or reconnects
 
-The same steps run when T3 Code restarts or the connection drops, so nothing is missing from the log.
+It does the same thing when T3 Code restarts or the connection drops, so you don't end up with holes in the log.
 
-![The office opens, or finds its way back](diagrams/flow-opening.svg)
+![The office starts or reconnects](diagrams/flow-opening.svg)
 
-## You come back after a while
+## You come back after being gone
 
-![You come back after a while](diagrams/flow-away.svg)
+![You come back after being gone](diagrams/flow-away.svg)
 
 ## You call a meeting
 
-Up to step 7 nothing is sent to an agent: it is all read from what they did.
+Nothing gets sent to an agent until step 8. Everything before that is read from what they already did.
 
 ![You call a meeting](diagrams/flow-meeting.svg)
 
 ## You connect your agents
 
-Steps 1 to 6 happen once for each computer, and again when its key has run out.
+Steps 1 to 6 happen once per computer, and again when its key runs out.
 
 ![You connect your agents](diagrams/flow-connect.svg)
 
-## You focus for a while
+## You start a focus timer
 
-![You focus for a while](diagrams/flow-timer.svg)
+![You start a focus timer](diagrams/flow-timer.svg)
 
-## Somebody has had enough for a moment
+## An agent takes a break
 
-Only leads take breaks. Whoever needs you or has failed stays at their desk with a hand up.
+Only leads take breaks. If somebody needs you or failed, they stay at their desk with a hand up.
 
-![Somebody has had enough for a moment](diagrams/flow-break.svg)
+![An agent takes a break](diagrams/flow-break.svg)
 
-## The office earns, and you spend it
+## You earn coins and spend them
 
-![The office earns, and you spend it](diagrams/flow-shop.svg)
+![You earn coins and spend them](diagrams/flow-shop.svg)
 
 ## You kick somebody through a wall
 
-Furniture goes the same way from step 5 on: you put it down, and the room remembers it. The pistol, a thrown computer and a fire take the same road up to step 4 (`simulation/shooting.ts`, `computers.ts` and `blaze.ts`). Of those only a broken window is kept.
+Moving furniture works the same way from step 5 on. The pistol, throwing a computer and setting a fire work the same way up to step 4 (`simulation/shooting.ts`, `computers.ts` and `blaze.ts`). The only thing that gets saved from those is a broken window.
 
 ![You kick somebody through a wall](diagrams/flow-kick.svg)
 
-## Two of them settle it in the ring
+## Two agents get in the ring
 
-![Two of them settle it in the ring](diagrams/flow-fight.svg)
+![Two agents get in the ring](diagrams/flow-fight.svg)

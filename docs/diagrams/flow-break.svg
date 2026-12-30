@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="office" viewBox="0 0 760 542" width="760" height="542" role="img" aria-label="Somebody has had enough for a moment"><style>
+<svg xmlns="http://www.w3.org/2000/svg" class="office" viewBox="0 0 760 542" width="760" height="542" role="img" aria-label="An agent takes a break"><style>
 .office { --ink: #1f2126; --dim: #5d626b; --rule: #cfd2d8; --paper: #fbfaf6; --card: #ffffff;
   --outside: #6d737d; --adapter: #a86a0c; --service: #2563a8; --line: #6b4bb8; --life: #24804a; --screen: #bf4f1a; --you: #b0392f; --shared: #4f5560; --news: #2563a8; --orders: #c4501a;
   font-family: "Barlow", "Segoe UI", system-ui, sans-serif; }
@@ -23,7 +23,7 @@
 .office polygon.news, .office text.news { fill: var(--news); }
 .office path.orders { stroke: var(--orders); fill: none; stroke-width: 1.8; }
 .office polygon.orders, .office text.orders { fill: var(--orders); }
-</style><rect class="paper" width="760" height="542" rx="8"/><text x="236" y="40" font-size="17" font-weight="650">Somebody has had enough for a moment</text>
+</style><rect class="paper" width="760" height="542" rx="8"/><text x="236" y="40" font-size="17" font-weight="650">An agent takes a break</text>
 <path class="rule" d="M30 100 V528"/>
 <g transform="translate(34 92) rotate(-52)">
 <text x="0" y="0" font-size="11.5" class="dim">T3 Code</text>
@@ -64,33 +64,33 @@
 <circle class="life" cx="155" cy="126" r="9.5"/>
 <text x="155" y="130" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">1</text>
 <text x="236" y="130" font-size="13" class="life" font-weight="650">Breaks</text>
-<text x="236" y="146" font-size="13">Counts how long a lead has been sitting still. After some minutes of work, or less</text>
-<text x="236" y="162" font-size="13">than one without any, they feel like something else.</text>
+<text x="236" y="146" font-size="13">Keeps track of how long a lead has been sitting. After a few minutes of work, or</text>
+<text x="236" y="162" font-size="13">about a minute of nothing, they want to get up.</text>
 <text x="236" y="177" font-size="10.5" class="mono dim">web/src/simulation/breaks.ts  next</text>
 <circle class="life" cx="155" cy="203" r="9.5"/>
 <text x="155" y="207" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">2</text>
 <text x="236" y="207" font-size="13" class="life" font-weight="650">Facilities</text>
-<text x="236" y="223" font-size="13">Finds something for it that is free, and not the same as last time. Whoever had</text>
-<text x="236" y="239" font-size="13">nothing to do for twenty minutes wants a bed.</text>
+<text x="236" y="223" font-size="13">Finds something that's free and isn't what they did last time. If they've had</text>
+<text x="236" y="239" font-size="13">nothing to do for 20 minutes, they go to bed.</text>
 <text x="236" y="254" font-size="10.5" class="mono dim">web/src/simulation/facilities.ts  offer</text>
 <circle class="life" cx="155" cy="280" r="9.5"/>
 <text x="155" y="284" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">3</text>
 <text x="236" y="284" font-size="13" class="life" font-weight="650">Person</text>
-<text x="236" y="300" font-size="13">Walks there and does it for half a minute: the punching bag, the drawers, the water</text>
-<text x="236" y="316" font-size="13">cooler. The thread itself works on and knows nothing of this.</text>
+<text x="236" y="300" font-size="13">Walks over and does it for half a minute. It could be the punching bag, the drawers</text>
+<text x="236" y="316" font-size="13">or the water cooler. The real thread keeps working the whole time.</text>
 <text x="236" y="331" font-size="10.5" class="mono dim">web/src/simulation/person.ts  Pastime</text>
 <circle class="screen" cx="180" cy="357" r="9.5"/>
 <text x="180" y="361" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">4</text>
 <text x="236" y="361" font-size="13" class="screen" font-weight="650">View and sound</text>
-<text x="236" y="377" font-size="13">You hear the bag, and see what goes through their head.</text>
+<text x="236" y="377" font-size="13">You hear the bag, and you can see what they're thinking.</text>
 <text x="236" y="392" font-size="10.5" class="mono dim">web/src/view/people/mutterings.ts  mutteredBy</text>
 <circle class="life" cx="155" cy="418" r="9.5"/>
 <text x="155" y="422" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">5</text>
 <text x="236" y="422" font-size="13" class="life" font-weight="650">Staff</text>
-<text x="236" y="438" font-size="13">Their time is up, you talk to them, or they need you: back to where they belong.</text>
+<text x="236" y="438" font-size="13">They go back when the break's over, when you talk to them, or when they need you.</text>
 <text x="236" y="453" font-size="10.5" class="mono dim">web/src/simulation/staff.ts  listenTo</text>
 <circle class="you" cx="205" cy="479" r="9.5"/>
 <text x="205" y="483" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">6</text>
 <text x="236" y="483" font-size="13" class="you" font-weight="650">You</text>
-<text x="236" y="499" font-size="13">Press X at anything they can use, and do it yourself.</text>
+<text x="236" y="499" font-size="13">Press X on anything they can use and you can do it too.</text>
 <text x="236" y="514" font-size="10.5" class="mono dim">web/src/main.tsx  keysFor</text></svg>
