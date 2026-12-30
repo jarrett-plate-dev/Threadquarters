@@ -18,7 +18,7 @@ export async function readKey(dataDir: string): Promise<string | null> {
 
 /** Asks T3 for a new one, which takes the place of the old one. */
 export async function makeKey(dataDir: string): Promise<void> {
-  const output = await runT3(["auth", "session", "issue", ...SCOPES, "--ttl", "90d", "--label", "Agent-Office", "--token-only"]);
+  const output = await runT3(["auth", "session", "issue", ...SCOPES, "--ttl", "90d", "--label", "Threadquarters", "--token-only"]);
   const key = output.split("\n").at(-1)!.trim();
   if (!KEY.test(key)) throw new Error("T3 Code didn't return a key.");
   await writeKeyFile(fileIn(dataDir), key);

@@ -18,7 +18,7 @@ function checkNode() {
   const { engines } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
   const wanted = parseInt(engines.node.replace(">=", ""));
   if (parseInt(process.versions.node) >= wanted) return;
-  stop(`Agent Office needs Node ${wanted} or newer, and this is Node ${process.versions.node}.
+  stop(`Threadquarters needs Node ${wanted} or newer, and this is Node ${process.versions.node}.
 Get a newer one at https://nodejs.org, open a new terminal, and try again.`);
 }
 

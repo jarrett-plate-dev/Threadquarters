@@ -36,7 +36,7 @@ export async function redeem({ origin, code }: PairingLink): Promise<string> {
       subject_token: code,
       subject_token_type: "urn:t3:params:oauth:token-type:environment-bootstrap",
       requested_token_type: ACCESS_TOKEN,
-      client_label: "Agent Office",
+      client_label: "Threadquarters",
     }),
     signal: AbortSignal.timeout(PATIENCE_MS),
   }).catch(() => {

@@ -19,7 +19,7 @@ it("says how long you focused", () => {
 });
 
 it("tells another tab who needs you and how long you still have", () => {
-  expect(tabTitle({ needYou: 0, timer: null }, NOW)).toBe("Agent Office");
-  expect(tabTitle({ needYou: 2, timer }, NOW + 61_000)).toBe("(2) 24 min Agent Office");
-  expect(tabTitle({ needYou: 0, timer: { ...timer, isOver: true } }, NOW)).toBe("Time is up Agent Office");
+  expect(tabTitle({ needYou: 0, timer: null }, NOW)).toBe("Threadquarters");
+  expect(tabTitle({ needYou: 2, timer }, NOW + 61_000)).toBe("(2) 24 min Threadquarters");
+  expect(tabTitle({ needYou: 0, timer: { ...timer, isOver: true } }, NOW)).toBe("Time is up Threadquarters");
 });

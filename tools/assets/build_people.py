@@ -1,7 +1,7 @@
 """People as small .glb files, with every clip the office plays. There are two sets, and either will do:
 
   blender -b --factory-startup --python tools/assets/build_people.py -- simple packages/web/public/people [picture dir] [name ...]
-  blender -b --factory-startup --python tools/assets/build_people.py -- mixamo agent-office-people [picture dir] [name ...]
+  blender -b --factory-startup --python tools/assets/build_people.py -- mixamo threadquarters-people [picture dir] [name ...]
 
 The simple ones are made here from start to finish, and come with the project. The others are Mixamo characters. Adobe's
 terms allow those in a project but not as loose files, so their folder is git-ignored.

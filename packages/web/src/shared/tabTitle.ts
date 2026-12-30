@@ -6,5 +6,5 @@ export function tabTitle({ needYou, timer }: { needYou: number; timer: Timer | n
     timer === null ? []
     : timer.isOver ? ["Time is up"]
     : [`${Math.max(1, Math.ceil((Date.parse(timer.endsAt) - now) / 60_000))} min`];
-  return [...(needYou > 0 ? [`(${needYou})`] : []), ...left, "Agent Office"].join(" ");
+  return [...(needYou > 0 ? [`(${needYou})`] : []), ...left, "Threadquarters"].join(" ");
 }

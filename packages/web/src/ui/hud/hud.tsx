@@ -46,7 +46,7 @@ function Tally() {
   const filed = store.recommendations.value.length;
   return (
     <header class="hud-tally">
-      <h1>Agent Office</h1>
+      <h1>Threadquarters</h1>
       <Working />
       {needYou > 0 && (
         <button type="button" class="is-urgent" title="Go to whoever waits longest" onClick={goToWhoNeedsYou}>

@@ -91,7 +91,7 @@ export async function openOffice({ tools, connector, stenographer, databaseFile,
     work.start();
     const present = tools.map(({ source }) => source.id);
     for (const tool of tools) switchboard.open(tool, room.halfFor(tool.source.id, null, present));
-    console.log(`Agent Office: http://${host}:${port}`);
+    console.log(`Threadquarters: http://${host}:${port}`);
     if (tailnet) console.log(`On your other devices: https://${tailnet.host} (set up once, see "On your phone" in README.md)`);
   });
 

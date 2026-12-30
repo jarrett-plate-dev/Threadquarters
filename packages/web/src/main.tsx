@@ -172,7 +172,7 @@ function whyItIsDark(error: unknown): string {
   const hasWebGL = document.createElement("canvas").getContext("webgl2") !== null;
   if (!hasWebGL) return "This browser can't draw the office. It needs WebGL 2, which may be turned off in its settings.";
   if (error instanceof MissingModelError || error instanceof OutdatedModelError)
-    return "The people in agent-office-people don't fit this version of the office. Take that folder and its zip out of the project and start the office again: then the ones that come with it are back.";
+    return "The people in threadquarters-people don't fit this version of the office. Take that folder and its zip out of the project and start the office again: then the ones that come with it are back.";
   return "The office couldn't open. The browser's console has the details.";
 }
 
