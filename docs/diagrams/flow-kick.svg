@@ -72,42 +72,42 @@
 <circle class="life" cx="155" cy="187" r="9.5"/>
 <text x="155" y="191" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">2</text>
 <text x="236" y="191" font-size="13" class="life" font-weight="650">Mischief</text>
-<text x="236" y="207" font-size="13">You jump, feet first. What lies behind them decides how it ends: through the wall,</text>
-<text x="236" y="223" font-size="13">through a window, or flat against the whiteboard.</text>
+<text x="236" y="207" font-size="13">You jump at them feet first. What's behind them decides where they end up: through</text>
+<text x="236" y="223" font-size="13">the wall, out a window, or flat against the whiteboard.</text>
 <text x="236" y="238" font-size="10.5" class="mono dim">web/src/simulation/mischief.ts  #kickOut</text>
 <circle class="life" cx="155" cy="264" r="9.5"/>
 <text x="155" y="268" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">3</text>
 <text x="236" y="268" font-size="13" class="life" font-weight="650">Flight</text>
-<text x="236" y="284" font-size="13">Follows them through the air. The agent itself never notices and works on.</text>
+<text x="236" y="284" font-size="13">Follows them through the air. The real agent keeps working and never finds out.</text>
 <text x="236" y="299" font-size="10.5" class="mono dim">web/src/simulation/flight.ts  Flight</text>
 <circle class="screen" cx="180" cy="325" r="9.5"/>
 <text x="180" y="329" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">4</text>
 <text x="236" y="329" font-size="13" class="screen" font-weight="650">View and sound</text>
-<text x="236" y="345" font-size="13">Get to hear what happened in this frame: a hole and rubble, WHAM, a whistle that</text>
-<text x="236" y="361" font-size="13">fades away.</text>
+<text x="236" y="345" font-size="13">Shows what just happened: a hole, some rubble, a big WHAM and a whistle that fades</text>
+<text x="236" y="361" font-size="13">out.</text>
 <text x="236" y="376" font-size="10.5" class="mono dim">web/src/view/officeView.ts  showHappenings</text>
 <circle class="line" cx="130" cy="402" r="9.5"/>
 <text x="130" y="406" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">5</text>
 <text x="236" y="406" font-size="13" class="line" font-weight="650">Handiwork</text>
-<text x="236" y="422" font-size="13">Tells the server about the hole. You didn't have to wait for that.</text>
+<text x="236" y="422" font-size="13">Tells the server about the hole. You already saw it by then.</text>
 <text x="236" y="437" font-size="10.5" class="mono dim">web/src/wiring/hands.ts  #remember</text>
 <circle class="service" cx="80" cy="463" r="9.5"/>
 <text x="80" y="467" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">6</text>
 <text x="236" y="467" font-size="13" class="service" font-weight="650">Actions</text>
-<text x="236" y="483" font-size="13">Passes it on without a line in the log: the log is about the work.</text>
+<text x="236" y="483" font-size="13">Passes it on without logging it, because the log is about the work.</text>
 <text x="236" y="498" font-size="10.5" class="mono dim">server/src/actions/officeActions.ts  #carryOut</text>
 <circle class="service" cx="80" cy="524" r="9.5"/>
 <text x="80" y="528" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">7</text>
 <text x="236" y="528" font-size="13" class="service" font-weight="650">Room</text>
-<text x="236" y="544" font-size="13">Saves the hole, so it is still there tomorrow and on your phone.</text>
+<text x="236" y="544" font-size="13">Saves the hole, so it's still there tomorrow and on your phone.</text>
 <text x="236" y="559" font-size="10.5" class="mono dim">server/src/room/roomService.ts  breakWall</text>
 <circle class="life" cx="155" cy="585" r="9.5"/>
 <text x="155" y="589" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">8</text>
 <text x="236" y="589" font-size="13" class="life" font-weight="650">Staff</text>
-<text x="236" y="605" font-size="13">They are back on their chair with a pop, dizzy for a moment.</text>
+<text x="236" y="605" font-size="13">They pop back into their chair, dizzy for a second.</text>
 <text x="236" y="620" font-size="10.5" class="mono dim">web/src/simulation/staff.ts  comeBackIn</text>
 <circle class="you" cx="205" cy="646" r="9.5"/>
 <text x="205" y="650" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">9</text>
 <text x="236" y="650" font-size="13" class="you" font-weight="650">You</text>
-<text x="236" y="666" font-size="13">Walk to the hole and press R to repair it.</text>
+<text x="236" y="666" font-size="13">Walk up to the hole and press R to fix it.</text>
 <text x="236" y="681" font-size="10.5" class="mono dim">web/src/simulation/mischief.ts  repair</text></svg>

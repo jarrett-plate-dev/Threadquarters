@@ -2,140 +2,156 @@
 
 ![The parts of the office and what goes between them](diagrams/overview.svg)
 
-What happens comes down from T3 Code to your screen. What you do goes up the other way, always through Actions, so it's in the log before anything happens. Moving furniture, kicking walls and shopping take the same road but aren't logged: the log is about the work. Your voice only fills a text box, so nothing is logged until you send that. The other jokes never leave the page.
+Whatever your agents do comes in from T3 Code and ends up on your screen. Whatever you do goes back the other way, and it always goes through `OfficeActions`, so it gets logged before anything actually happens.
 
-- [FLOWS.md](FLOWS.md): the same parts at work, step by step
-- [SCRIPTS.md](SCRIPTS.md): what each command and script does
-- [ASSETS.md](ASSETS.md): people, movements, furniture and sounds
+A few things skip the log because it's supposed to be about the work. Moving furniture, kicking walls and buying stuff still go through the server so it can save them, they just don't get logged. The rest of the jokes never leave the page. Talking only fills in a text box, so there's nothing to log until you hit send.
 
-Three packages. `core` holds the words and rules both sides share: agents, talk and the pictures in it, board, work orders, cabinet, log, meetings, your absence, room, kinds of work, the shop, timer, radio stations and the messages on the socket. `server` and `web` depend on `core` and never on each other. `tests/architecture.test.ts` lists what each folder may import and fails when a file crosses a line.
+The other docs:
+
+- [FLOWS.md](FLOWS.md) follows one thing at a time through the code
+- [SCRIPTS.md](SCRIPTS.md) has the commands and settings
+- [ASSETS.md](ASSETS.md) has the people, animations, furniture and sounds
+
+There are three packages. `core` has the types and rules that both sides need, so agents, the board, the log, the shop, and the messages that go over the socket. `server` and `web` both use `core` and never import each other. `tests/architecture.test.ts` has a list of what each folder is allowed to import, and it fails if something breaks that.
 
 ## Server
 
-It is one process with one SQLite file. Each service has a folder, its own table if it saves something, and announces changes through a `Topic`.
+It's one process and one SQLite file. Each service gets its own folder, has its own table if it needs to save anything, and tells everybody else about changes through a `Topic`.
 
-| Folder | Job |
+| Folder | What it does |
 |---|---|
-| `agents/` | `Roster`: every agent known and who is in the room. `Switchboard`: which tool to call for a team or an agent. Also the ports a tool implements: `AgentSource` (watching), `AgentCommands` (acting) and `Connector` (letting a team in) |
-| `log/` | `OfficeLog`: the audit log. The database refuses to change or delete a line |
-| `board/` | `BoardService`: lays out cards and carries out moves. Saves only your notes and what you set aside |
-| `cabinet/` | `CabinetService`: reads final replies and files the recommendations in them |
-| `talk/` | `DeskListener`: weaves the lead's and helpers' threads into one conversation, only while somebody listens. Also the port for whoever writes down what you say, `Stenographer` |
-| `work/` | `WorkWatch`: who is looking something up, who is building and who is testing, read from the last steps in their threads. Only while a page is open, because it reads along with everybody at once |
-| `meeting/` | `MeetingService`: how far everybody is, read from their work, and their own words if you ask for those. Keeps answers only while the agent is here |
-| `presence/` | `PresenceService`: when you were last here, so it knows when you come back after more than half an hour. The page picks what happened in between |
-| `radio/` | `StationFinder`: looks up stations in the Radio Browser. The music itself goes straight to the page |
-| `room/` | `RoomService`: what you moved, which walls are broken and which side each team has. Knows nothing about what a piece is or whether it fits; the page decides that |
-| `timer/` | `TimerService`: your one timer, and how long you focused. Rings by itself, also after a restart |
-| `shop/` | `ShopService`: the purse, what you bought and which look is up. `Payroll`: coins for finished work, for work you signed off and for your focus time. `WageBook`: what has been paid, so nothing pays twice |
-| `actions/` | `OfficeActions`: the one door for everything you do. Logs it, does it, logs a failure |
-| `gateway/` | Socket, page files, pictures, and the door: only you get in, and only from the office's own page. Decides nothing else |
-| `sources/t3/` | The only code that knows T3 Code |
-| `sources/demo/` | The pretend teams |
+| `agents/` | `Roster` keeps track of every agent and who's in the room. `Switchboard` knows which tool to call for a team or an agent. The interfaces a tool has to implement are here too: `AgentSource` (watching), `AgentCommands` (doing things) and `Connector` (connecting a team) |
+| `log/` | `OfficeLog`, the audit log. The database won't let you change or delete a line |
+| `board/` | `BoardService` lays out the cards and handles moving them. It only saves your own notes and what you put in the backlog |
+| `cabinet/` | `CabinetService` reads the final replies and files any recommendations it finds |
+| `talk/` | `DeskListener` puts the lead's thread and the helpers' threads together into one conversation, and only while somebody's listening. `Stenographer`, the interface for speech to text, is here too |
+| `work/` | `WorkWatch` figures out who's looking something up, who's building and who's testing from the last few steps in their threads. It has to read everybody's thread to do that, so it only runs while a page is open |
+| `meeting/` | `MeetingService` works out how far along everybody is from their threads, and gets their own words if you ask for them. It forgets the answers once the agent leaves |
+| `presence/` | `PresenceService` remembers when you were last here so it can tell when you've been gone more than half an hour. The page works out what you missed |
+| `radio/` | `StationFinder` searches the Radio Browser for stations. The music goes straight to the page |
+| `room/` | `RoomService` saves what you moved, which walls are broken and which side each team is on. It has no idea what a piece of furniture is or if it fits, the page handles that |
+| `timer/` | `TimerService` is your focus timer and how long you've focused. It still goes off if the server restarts |
+| `shop/` | `ShopService` has your coins, what you bought and which looks are on. `Payroll` pays for finished work, work you signed off on, and focus time. `WageBook` remembers what's been paid so nothing gets paid twice |
+| `actions/` | `OfficeActions`. Everything you do goes through here. It logs it, does it, and logs it if it failed |
+| `gateway/` | The socket, the page's files, pictures, and the check that it's really you coming from the office's own page |
+| `sources/t3/` | The only code that knows anything about T3 Code |
+| `sources/demo/` | The fake teams |
 
-`office.ts` puts the services together. `main.ts` and `demo.ts` choose the tools.
+`office.ts` hooks the services together. `main.ts` and `demo.ts` pick which tools to use.
 
-### One team for each computer
+### Teams
 
-A team is one source of agents: one tool on one computer. All teams share the room, the board, the cabinet and the log. Every agent, project, model, note, paper and log line carries the `source` it belongs to, and `shared/teamLook.ts` gives each source its colour.
+A team is one tool on one computer. All the teams share the same room, board, cabinet and log. Every agent, project, model, note, recommendation and log line has a `source` that says which team it belongs to, and `shared/teamLook.ts` gives each one its color.
 
-The services never ask which computer something is on. They ask the `Switchboard` for the commands that belong to an agent or a team.
+The services don't know or care which computer something is on. They ask the `Switchboard` for the right commands and use those.
 
-Each team has a half of the room with its own door: the one where you stood when you connected it, if that was free (`halfFor` in `room/roomService.ts`). It is saved, so nobody moves house after a restart. A half only counts as taken while its team is still connected to the office. A third team shares the left. Each half has its own colour. While a computer can't be reached, its people sleep on their desks and their half is dark.
+Each team gets half of the room with its own door. It's whichever half you were standing in when you connected, if that one was free (`halfFor` in `room/roomService.ts`). That gets saved so everybody's still on the same side after a restart. A half only counts as taken while its team is connected to the office. If you add a third team, it shares the left side. When the office can't reach a computer, that half goes dark and its people fall asleep at their desks.
 
-A new office has no team at all. The door of a side without a team is locked, and that is where you connect one, or at a free desk on that side (`isFree` in `simulation/officeSimulation.ts`). What the screen for it says about T3 Code comes from the server, in the `ConnectGuide`, so the page itself knows no tool by name.
+A new office doesn't have any teams. The door on an empty side is locked, and you connect a computer there or at any empty desk on that side (`isFree` in `simulation/officeSimulation.ts`). Everything the connect screen says about T3 Code comes from the server in the `ConnectGuide`, so the page doesn't have any tool names in it.
 
-`sources/t3/t3Computers.ts` knows the computers. For this PC, T3's own command line makes the key (`officeKey.ts`), and it is kept in `.local/t3-token` for 90 days. The others come in through a pairing link; their addresses and keys are in `.local/computers.json`. T3's own name for that computer (`environmentId`) is kept with it, so another computer can't take its place by having the same name, and none comes in twice. Such a key lasts 30 days. Neither can be renewed, so after that the office asks you to connect again.
+`sources/t3/t3Computers.ts` keeps track of the computers. For the one the office runs on, T3's own command line makes the key (`officeKey.ts`). It's saved in `.local/t3-token` and lasts 90 days. Other computers connect with a pairing link, and their addresses and keys go in `.local/computers.json`. Those last 30 days. I can't renew either kind, so when one runs out the office asks you to connect again. It also saves T3's own ID for each computer (`environmentId`), so a different computer with the same name can't take its place and you can't add the same one twice.
 
-### Decisions worth knowing
+### Why I did it this way
 
-- **The timer lives on the server.** So it goes on when you close the page, and rings on your phone too.
-- **The roster starts from the log.** Each roster line carries the agent as it was afterwards. After a restart the office compares that with what the tool reports, so changes made while it was closed get a line too, with both times.
-- **A lead's card is never stored.** Its column follows from the agent's state (`core/board.ts`), so the board can't disagree with the office. The browser uses the same rules to refuse a move before sending it.
-- **Recommendations are found by rules, not by a model.** That is free and repeatable, and it can miss an unusual wording.
-- **A meeting costs nothing until you ask.** The report is read from the thread's history: its to-do list, what failed, how long it waited for you. How much is left is worked out from that list or from how long earlier turns took (`core/meeting.ts`), and it says so when it can't tell.
-- **“Ask them” uses a side chat.** T3 opens a second conversation that knows the first. So the agent isn't interrupted, and the question doesn't end up in its thread. It is archived afterwards.
-- **T3 Code writes down what you say.** Browsers can do that too, but not all of them, and most send your voice to a company to do it. T3 has a voice model on this PC already, so the sound goes no further than that. It is always the T3 on this PC, also for a message to an agent on another computer.
-- **What you say goes into the running turn.** A message to a busy agent is sent the way T3's own page sends it, to steer. The agent picks it up at its next step; it doesn't wait until the agent is done (`sources/t3/dispatch.ts`).
-- **You read the thread, not the helpers.** The talk screen shows what you and the lead say to each other, the way T3 Code does. What the lead mentions on the way to an answer is folded away, and so is everything helpers write; there is a page for each of them (`ui/talk/helpers.tsx`).
-- **What somebody is busy with is read, not asked.** Each step in a thread is one of three kinds of work, or none. For a command that takes some reading of the command line (`agents/workOfCommand.ts`). What most of the last six steps were decides, so one look in a file doesn't send a builder to the library.
-- **Coins are for what gets done, not for how much is said.** A finished turn pays by its minutes up to a limit, your signature pays most, and a failure pays nothing (`shop/payroll.ts`). It buys looks, furniture, pets and rooms, never anything that changes how an agent works.
-- **The page asks for a picture by number, never by path.** The `Album` of a team hands out the numbers, one for each picture that somebody showed. The server then reads the file, looks whether it really is a picture, and sends it along with an order to the browser not to run anything in it. On another computer only pictures you sent along can be shown: the office's key doesn't let it read files there.
-- **T3's live feed has no public documentation.** Everything read from it is checked in `sources/t3/wire.ts`. If a T3 update changes the feed, the office says so on screen, and that file is where to fix it. Asking, starting and signing off go over the same line, because T3's command line can only reach the T3 on its own computer.
+**The timer runs on the server.** That way it keeps going when you close the page, and it goes off on your phone too.
+
+**The roster gets rebuilt from the log.** Every roster line has a copy of the agent after the change. When the office restarts it compares that to what T3 Code says now, so anything that changed while it was off still gets a line, with both times.
+
+**An agent's card isn't saved anywhere.** Which column it's in comes from the agent's state (`core/board.ts`), so the board can't be out of date. The browser uses the same rules, so it can turn down a bad move before sending it.
+
+**Recommendations are found with plain rules, no AI.** It's free and you get the same result every time. It will miss one if the agent words it in a weird way.
+
+**Meetings are free unless you hit "Ask them".** The report comes from the thread itself: the to-do list, what failed, how long it sat waiting on you. How much is left is worked out from the to-do list or from how long earlier turns took (`core/meeting.ts`). If there's nothing to go on, it says so.
+
+**"Ask them" opens a side chat.** T3 starts a second conversation that already knows what's in the first one. The agent doesn't get interrupted and your question doesn't end up in its thread. The side chat gets archived when it's done.
+
+**T3 Code does the speech to text.** Browsers can do it too, but not all of them, and most send your voice off to some company. T3 can already run a voice model on your computer, so I use that. It's always the T3 on the computer the office runs on, even if you're talking to an agent on another one.
+
+**Messages go into the running turn.** If you message an agent that's busy, it gets sent the same way T3's own page does it. The agent sees it at its next step instead of after it's done (`sources/t3/dispatch.ts`).
+
+**The conversation only shows you and the lead.** That's how T3 Code does it. The in-between stuff the lead says is folded up, and each helper has its own page (`ui/talk/helpers.tsx`).
+
+**What kind of work somebody's doing comes from their thread.** Nobody gets asked. Every step counts as one of three kinds of work, or none. For commands that means looking at the command line (`agents/workOfCommand.ts`). It goes by what most of the last six steps were, so somebody who's building doesn't run off to the library because they opened one file.
+
+**Coins are for finishing things.** A finished turn pays by the minute up to a limit, you signing off pays the most, and a failure pays nothing (`shop/payroll.ts`). Nothing in the shop changes how an agent works.
+
+**The page asks for pictures by number.** It never gets a file path and it can't ask for one. Each team has an `Album` that gives a number to every picture that came up in a conversation. The server reads the file, makes sure it really is a picture, and tells the browser not to run anything inside it. For other computers you'll only see pictures you sent yourself, because the office's key can't read files over there.
+
+**T3's live feed isn't documented anywhere public.** So everything that comes in gets checked in `sources/t3/wire.ts`. If a T3 update changes something, the office tells you on screen and that's the file to fix. Asking, starting and signing off use the same connection, because T3's command line only works with the T3 on its own computer.
 
 ## Web
 
-| Folder | Job |
+| Folder | What it does |
 |---|---|
-| `link/` | The socket, and a store with what the server last said |
-| `simulation/` | Who sits where, who walks where, what you bump into, and who flies through which wall. No 3D and no page, so tests can run it |
-| `view/` | Draws the simulation with three.js. Never moves anybody |
-| `sound/` | Listens to the simulation: steps, doors, paper, a drawer, a crash. Rings when somebody starts to need you and when your timer is over. Plays the radio, quieter the further away you are |
+| `link/` | The socket, and a store with the last thing the server said |
+| `simulation/` | Who sits where, who's walking where, what you bump into, and who goes flying through which wall. There's no 3D or page code in here so tests can run it |
+| `view/` | Draws the simulation with three.js. It never moves anybody |
+| `sound/` | Plays the steps, doors, paper, crashes and so on. Dings when somebody needs you and when your timer's up. Plays the radio, quieter the further away you are |
 | `ui/` | The screens, in Preact. They read the store and send actions |
-| `input/` | The keyboard, your thumb on a touch screen, and your microphone |
-| `shared/` | Colours and words used by both `view/` and `ui/` |
-| `wiring/` | Ties the others together, one file for each thing: people, teams, meetings, fights, hands, the radio, the browser tab |
+| `input/` | Keyboard, touch and microphone |
+| `shared/` | Colors and names that `view/` and `ui/` both use |
+| `wiring/` | Connects everything else, one file per thing: people, teams, meetings, fights, hands, the radio, the browser tab |
 
-`main.tsx` starts them and runs the frames. Only it and `wiring/` know every part.
+`main.tsx` starts it all and runs the frame loop. That and `wiring/` are the only places that know about every part.
 
 ### Inside the simulation
 
-`OfficeSimulation` is what the others talk to. Behind it are these parts:
+Everything outside talks to `OfficeSimulation`. Behind that it's split up like this:
 
-| File | Holds |
+| File | What's in it |
 |---|---|
-| `staff.ts` | The agents as people: who comes, goes, brings a note, reports to a lead, sits in your meeting or watches a fight |
-| `you.ts` | You: walking, bumping into things, what your hands are doing |
-| `facilities.ts` | Everything you can do something at, and who is there: bookcases, workbenches, the lab, beds, the punching bag |
-| `breaks.ts` | When somebody gets up from their desk for no good reason, and what for |
-| `menagerie.ts` | The pets, and what they get up to (`petHabits.ts`) |
-| `interior.ts` | Where the furniture stands, the way around it, what you bought, and the piece in your arms |
-| `mischief.ts` | Kicks, flights, broken walls and repairs |
-| `shooting.ts` | Your pistol, and whoever falls to pieces |
-| `computers.ts` | Computers in your arms, in the air and in bits |
-| `blaze.ts` | Which desks burn, how it spreads, and the sprinklers |
-| `fightNight.ts` | One fight, from the ring that lands to the last count. `blows.ts` decides beforehand who wins and how, `footwork.ts` where the two stand for it, and `fightMoves.ts` says what each move does |
+| `staff.ts` | The agents as people. Who comes in, leaves, brings a note, reports to a lead, sits in a meeting or watches a fight |
+| `you.ts` | You walking around, bumping into things, and what you're holding |
+| `facilities.ts` | Everything somebody can use and who's using it: bookcases, workbenches, the lab, beds, the punching bag |
+| `breaks.ts` | When somebody takes a break, and what they do |
+| `menagerie.ts` | The pets. What they get up to is in `petHabits.ts` |
+| `interior.ts` | Where the furniture is, how to walk around it, what you bought, and the piece you're carrying |
+| `mischief.ts` | Kicks, people flying, broken walls and fixing them |
+| `shooting.ts` | The pistol, and whoever you hit |
+| `computers.ts` | Computers you're holding, throwing or have already broken |
+| `blaze.ts` | Which desks are on fire, how it spreads, and the sprinklers |
+| `fightNight.ts` | A whole fight, from the ring dropping in to the count. `blows.ts` decides who wins and how before it starts, `footwork.ts` works out where they stand, and `fightMoves.ts` has what each move does |
 
-What you do to somebody is a `Mishap` (`mishap.ts`): a flight, a meltdown or a place in the ring. While it lasts it decides where they are and what they look like. Afterwards they pick up where they were.
+Anything you do to somebody is a `Mishap` (`mishap.ts`), so getting kicked, shot or put in the ring. While it's going on it decides where they are and what they look like. When it's over they go back to what they were doing.
 
-Where somebody belongs is worked out anew each time something changes, in this order: where you called them, a break, the place for their kind of work, their own desk (`staff.ts`). A break never starts while they need you or you talk to them.
+Where somebody should be gets worked out again every time something changes. It checks in this order: where you called them, a break, the spot for the kind of work they're doing, then their own desk (`staff.ts`). Nobody takes a break while they need you or you're talking to them.
 
-`floorPlan.ts` is what is built in: walls, doors, windows, board, cabinets. How far the room reaches to the front depends on what you bought, and `walls.ts` knows it. `pieces.ts` is what can move: every piece with its size, its first place and what somebody can do there. The view draws both from there; a piece without a model in `furniture.glb` is made in `view/room/props`. A change of furniture gives a new `Layout` (`furniture.ts`), with new seats, and everybody walks to theirs.
+`floorPlan.ts` has what's built in, like walls, doors, windows, the board and the cabinets. How far the room goes toward the front depends on what you've bought, and that's in `walls.ts`. `pieces.ts` has everything that can move, with its size, where it starts and what people can do with it. The view draws from both. If a piece doesn't have a model in `furniture.glb`, it's built in `view/room/props`. When you move something you get a new `Layout` (`furniture.ts`) with new seats, and everybody walks to theirs.
 
-What lasts is state you can read, like who sits where. What is over in a moment, a hit or a breaking wall, is a `Happening`. `main.tsx` takes them once a frame and hands them to the view, the sound and the server.
+Things that last are just state you can read, like who sits where. Things that are over right away, like a hit or a wall breaking, are a `Happening`. `main.tsx` picks those up once a frame and passes them to the view, the sound and the server.
 
-Your own changes to the room show at once and are sent afterwards (`wiring/hands.ts`). When the server refuses one, the room goes back to how the server knows it.
+When you change something in the room it shows up right away and gets sent after (`wiring/hands.ts`). If the server says no, the room goes back to what the server has.
 
-A person's trips are a list of errands: walk there, do this, walk back. What happens at the end of one, such as the note being up, is part of the errand, so the view, the sound and the board all learn it at the same moment (`simulation/person.ts`).
+When somebody walks somewhere, it's a list of errands: walk there, do the thing, walk back. Whatever happens at the end of one, like the note going up, is part of the errand. That way the view, the sound and the board all find out at the same time (`simulation/person.ts`).
 
-On a small screen the whole board would be unreadable. There the page version comes off the wall and fills the screen, one column after the other (the end of `ui/styles/board.css`). A finger scrolls it, so notes move with their menu instead of by dragging.
+The whiteboard exists twice. One is painted in the room, and the other is a real page that sits on top of it when you're standing in front (`view/boardSurface.ts`). They both get their sizes from `shared/boardLook.ts`. On a phone you couldn't read the whole board, so there the page version fills the screen and shows one column at a time (the end of `ui/styles/board.css`). You need your finger to scroll it, so you move notes from their menu instead of dragging them.
 
-The whiteboard exists twice, painted in the room and as a real page hung over it once you stand in front (`view/boardSurface.ts`). Both take their sizes from `shared/boardLook.ts`.
+### Adding something to the shop
 
-### Something new for the shop
+1. Put its name, price and kind in `GOODS` in `core/src/shop.ts`, and a little picture in `ui/shop/pictures.ts`.
+2. For furniture, add a piece with that `good` in `simulation/pieces.ts`, including what people can do with it, and draw it in `view/room/props`. For a look, draw it in `view/room/looks`. For a pet, put its habits in `simulation/petHabits.ts` and its body in `view/pets`.
+3. Add what people think to themselves while they use it in `view/people/mutterings.ts`.
 
-1. Its name, price and kind in `GOODS` in `core/src/shop.ts`, and a little picture in `ui/shop/pictures.ts`.
-2. Furniture: a piece with that `good` in `simulation/pieces.ts`, with what somebody can do there, and a drawing in `view/room/props`. A look: a drawing in `view/room/looks`. A pet: its habits in `simulation/petHabits.ts` and a body in `view/pets`.
-3. What goes through somebody's head at it, in `view/people/mutterings.ts`.
-
-The rest follows: buying, paying, falling from the ceiling, walking there.
+You don't have to do anything for buying it, paying for it, it dropping in from the ceiling, or people walking over to it.
 
 ## Adding another tool
 
-1. A folder under `server/src/sources/` that implements `AgentSource` and `AgentCommands`. `sources/demo` is the small example.
-2. Add it to the `tools` in `main.ts`. It gets the half of the room that is free, or shares the left.
+It only does T3 Code right now, but you could add something else:
 
-## The drawings
+1. Make a folder under `server/src/sources/` that implements `AgentSource` and `AgentCommands`. `sources/demo` is a small example.
+2. Add it to `tools` in `main.ts`. It gets whichever half of the room is free, or shares the left one.
 
-They are made from `tools/docs`, and every box and step names a real folder, file or function. `tests/diagrams.test.ts` fails when one of those is gone, when a new folder is missing from the overview, or when the pictures are older than their source. After a change: edit `tools/docs/flows.ts`, `overview.ts` or `scripts.ts`, then `npm run docs`.
+## The diagrams
 
-## Safety
+They're generated from `tools/docs`, and every box and step in them is a real folder, file or function. `tests/diagrams.test.ts` fails if one of those is gone, if a new folder isn't in the overview, or if the pictures are out of date. To change one, edit `flows.ts`, `overview.ts` or `scripts.ts` in `tools/docs` and run `npm run docs`.
 
-The server listens on 127.0.0.1 only and has no password. `gateway/trust.ts` decides who gets in, and there are two ways:
+## Security
 
-- **On this PC**, from the office's own page. A website you visit can also make your browser connect to 127.0.0.1, so the page's address is checked.
-- **On another device, through `tailscale serve`**, when Tailscale says it is you. At the start the office asks Tailscale for this PC's name and owner. Tailscale adds who is visiting to each request and removes what a visitor wrote there. Guests, tagged machines and Tailscale Funnel don't get in.
+The server only listens on 127.0.0.1 and there's no password. `gateway/trust.ts` decides who gets in, and there are two ways:
 
-Tailscale passes on whatever address a visitor claims. A request that was passed on therefore never counts as coming from this PC, even when it says 127.0.0.1.
+- From the same computer, on the office's own page. Any website you visit could make your browser connect to 127.0.0.1, so it checks which page is asking.
+- From another device through `tailscale serve`, if Tailscale says it's you. When the office starts it asks Tailscale for this computer's name and owner. Tailscale adds who's visiting to every request and strips out anything the visitor put there. Guests, tagged machines and Tailscale Funnel don't get in.
 
-Other programs on this PC can pretend to be the office's page. They run as you and could reach T3 Code anyway.
+Tailscale passes along whatever address the visitor says it has. So a request that came through it never counts as coming from this computer, even if it says 127.0.0.1.
+
+Other programs on your computer can pretend to be the office's page. They're already running as you though, so they could get to T3 Code anyway.

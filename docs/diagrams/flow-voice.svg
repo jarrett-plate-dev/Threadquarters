@@ -61,53 +61,53 @@
 <path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M180 248 C180 286.5 130 286.5 130 325"/>
 <path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M130 325 C130 355.5 105 355.5 105 386"/>
 <path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M105 386 C105 424.5 55 424.5 55 463"/>
-<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M55 463 C55 493.5 30 493.5 30 524"/>
-<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M30 524 C30 555.5 180 555.5 180 587"/>
-<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M180 587 C180 617.5 205 617.5 205 648"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M55 463 C55 501.5 30 501.5 30 540"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M30 540 C30 571.5 180 571.5 180 603"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M180 603 C180 633.5 205 633.5 205 664"/>
 <circle class="you" cx="205" cy="126" r="9.5"/>
 <text x="205" y="130" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">1</text>
 <text x="236" y="130" font-size="13" class="you" font-weight="650">You</text>
-<text x="236" y="146" font-size="13">Press Talk under the message box or on a new note, or Ctrl + Shift + D.</text>
+<text x="236" y="146" font-size="13">Press Talk under the message box or on a new note, or press Ctrl + Shift + D.</text>
 <text x="236" y="161" font-size="10.5" class="mono dim">web/src/ui/shared/talking.tsx  useTalking</text>
 <circle class="screen" cx="180" cy="187" r="9.5"/>
 <text x="180" y="191" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">2</text>
 <text x="236" y="191" font-size="13" class="screen" font-weight="650">Dictaphone</text>
-<text x="236" y="207" font-size="13">Opens the microphone. The radio and the office go quiet, so it hears only you.</text>
+<text x="236" y="207" font-size="13">Turns on the microphone. The radio and the office go quiet so it only hears you.</text>
 <text x="236" y="222" font-size="10.5" class="mono dim">web/src/wiring/dictation.ts  Dictaphone</text>
 <circle class="screen" cx="180" cy="248" r="9.5"/>
 <text x="180" y="252" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">3</text>
 <text x="236" y="252" font-size="13" class="screen" font-weight="650">Recorder</text>
-<text x="236" y="268" font-size="13">Turns the sound into what a voice model listens to: 16,000 numbers a second, one</text>
-<text x="236" y="284" font-size="13">channel.</text>
+<text x="236" y="268" font-size="13">Converts the sound to what a voice model needs, which is 16,000 samples a second on</text>
+<text x="236" y="284" font-size="13">one channel.</text>
 <text x="236" y="299" font-size="10.5" class="mono dim">web/src/input/recorder.ts  Recorder</text>
 <circle class="line" cx="130" cy="325" r="9.5"/>
 <text x="130" y="329" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">4</text>
 <text x="236" y="329" font-size="13" class="line" font-weight="650">Socket</text>
-<text x="236" y="345" font-size="13">Sends the sound on while you talk. It is kept nowhere.</text>
+<text x="236" y="345" font-size="13">Sends the sound while you're talking. It doesn't get saved anywhere.</text>
 <text x="236" y="360" font-size="10.5" class="mono dim">web/src/link/officeSocket.ts  dictate</text>
 <circle class="line" cx="105" cy="386" r="9.5"/>
 <text x="105" y="390" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">5</text>
 <text x="236" y="390" font-size="13" class="line" font-weight="650">Gateway</text>
-<text x="236" y="406" font-size="13">Hands it to whoever writes it down. Until you send the message this is only text in</text>
-<text x="236" y="422" font-size="13">a box, so it isn't in the log.</text>
+<text x="236" y="406" font-size="13">Hands it to the speech to text. It's only text in a box until you hit send, so</text>
+<text x="236" y="422" font-size="13">nothing gets logged.</text>
 <text x="236" y="437" font-size="10.5" class="mono dim">server/src/gateway/officeSocket.ts  dictation</text>
 <circle class="adapter" cx="55" cy="463" r="9.5"/>
 <text x="55" y="467" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">6</text>
 <text x="236" y="467" font-size="13" class="adapter" font-weight="650">T3 adapter</text>
-<text x="236" y="483" font-size="13">Passes it to the T3 Code on this PC, never faster than that can listen.</text>
-<text x="236" y="498" font-size="10.5" class="mono dim">server/src/sources/t3/t3Stenographer.ts  T3Stenographer</text>
-<circle class="outside" cx="30" cy="524" r="9.5"/>
-<text x="30" y="528" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">7</text>
-<text x="236" y="528" font-size="13" class="outside" font-weight="650">T3 Code</text>
-<text x="236" y="544" font-size="13">Writes it down with the voice model you picked there. That runs on this PC, so your</text>
-<text x="236" y="560" font-size="13">voice stays here.</text>
-<circle class="screen" cx="180" cy="587" r="9.5"/>
-<text x="180" y="591" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">8</text>
-<text x="236" y="591" font-size="13" class="screen" font-weight="650">Message box</text>
-<text x="236" y="607" font-size="13">Shows the words while you talk. The last few can still change.</text>
-<text x="236" y="622" font-size="10.5" class="mono dim">web/src/ui/talk/messageBox.tsx  MessageBox</text>
-<circle class="you" cx="205" cy="648" r="9.5"/>
-<text x="205" y="652" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">9</text>
-<text x="236" y="652" font-size="13" class="you" font-weight="650">You</text>
-<text x="236" y="668" font-size="13">Press Stop to read it over, or Enter to send it right away. From there it goes like</text>
-<text x="236" y="684" font-size="13">any other ask.</text></svg>
+<text x="236" y="483" font-size="13">Passes it to T3 Code on the computer the office runs on, no faster than it can keep</text>
+<text x="236" y="499" font-size="13">up with.</text>
+<text x="236" y="514" font-size="10.5" class="mono dim">server/src/sources/t3/t3Stenographer.ts  T3Stenographer</text>
+<circle class="outside" cx="30" cy="540" r="9.5"/>
+<text x="30" y="544" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">7</text>
+<text x="236" y="544" font-size="13" class="outside" font-weight="650">T3 Code</text>
+<text x="236" y="560" font-size="13">Turns it into text with the voice model you picked there. That runs on your</text>
+<text x="236" y="576" font-size="13">computer, so your voice stays there.</text>
+<circle class="screen" cx="180" cy="603" r="9.5"/>
+<text x="180" y="607" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">8</text>
+<text x="236" y="607" font-size="13" class="screen" font-weight="650">Message box</text>
+<text x="236" y="623" font-size="13">Shows the words while you talk. The last few can still change.</text>
+<text x="236" y="638" font-size="10.5" class="mono dim">web/src/ui/talk/messageBox.tsx  MessageBox</text>
+<circle class="you" cx="205" cy="664" r="9.5"/>
+<text x="205" y="668" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">9</text>
+<text x="236" y="668" font-size="13" class="you" font-weight="650">You</text>
+<text x="236" y="684" font-size="13">Press Stop to read it first, or Enter to send it. After that it's a normal message.</text></svg>

@@ -171,8 +171,8 @@ function keysFor({ focus, withinReach, hands, muted, goToWhoNeedsYou }: Office):
 function whyItIsDark(error: unknown): string {
   const hasWebGL = document.createElement("canvas").getContext("webgl2") !== null;
   if (!hasWebGL) return "This browser can't draw the office. It needs WebGL 2, which may be turned off in its settings.";
-  if (error instanceof MissingModelError) return "The people are missing. Put agent-office-people.zip in the project's folder, next to README.md, and start the office again.";
-  if (error instanceof OutdatedModelError) return "These people are from an older version of the office. Ask whoever gave them to you for a new agent-office-people.zip, or build them: docs/ASSETS.md.";
+  if (error instanceof MissingModelError || error instanceof OutdatedModelError)
+    return "The people in agent-office-people don't fit this version of the office. Take that folder and its zip out of the project and start the office again: then the ones that come with it are back.";
   return "The office couldn't open. The browser's console has the details.";
 }
 

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="office" viewBox="0 0 760 632" width="760" height="632" role="img" aria-label="You focus for a while"><style>
+<svg xmlns="http://www.w3.org/2000/svg" class="office" viewBox="0 0 760 616" width="760" height="616" role="img" aria-label="You start a focus timer"><style>
 .office { --ink: #1f2126; --dim: #5d626b; --rule: #cfd2d8; --paper: #fbfaf6; --card: #ffffff;
   --outside: #6d737d; --adapter: #a86a0c; --service: #2563a8; --line: #6b4bb8; --life: #24804a; --screen: #bf4f1a; --you: #b0392f; --shared: #4f5560; --news: #2563a8; --orders: #c4501a;
   font-family: "Barlow", "Segoe UI", system-ui, sans-serif; }
@@ -23,84 +23,83 @@
 .office polygon.news, .office text.news { fill: var(--news); }
 .office path.orders { stroke: var(--orders); fill: none; stroke-width: 1.8; }
 .office polygon.orders, .office text.orders { fill: var(--orders); }
-</style><rect class="paper" width="760" height="632" rx="8"/><text x="236" y="40" font-size="17" font-weight="650">You focus for a while</text>
-<path class="rule" d="M30 100 V618"/>
+</style><rect class="paper" width="760" height="616" rx="8"/><text x="236" y="40" font-size="17" font-weight="650">You start a focus timer</text>
+<path class="rule" d="M30 100 V602"/>
 <g transform="translate(34 92) rotate(-52)">
 <text x="0" y="0" font-size="11.5" class="dim">T3 Code</text>
 </g>
-<path class="rule" d="M55 100 V618"/>
+<path class="rule" d="M55 100 V602"/>
 <g transform="translate(59 92) rotate(-52)">
 <text x="0" y="0" font-size="11.5" class="dim">T3 adapter</text>
 </g>
-<path class="rule" d="M80 100 V618"/>
+<path class="rule" d="M80 100 V602"/>
 <g transform="translate(84 92) rotate(-52)">
 <text x="0" y="0" font-size="11.5" class="dim">Services</text>
 </g>
-<path class="rule" d="M105 100 V618"/>
+<path class="rule" d="M105 100 V602"/>
 <g transform="translate(109 92) rotate(-52)">
 <text x="0" y="0" font-size="11.5" class="dim">Gateway</text>
 </g>
-<path class="rule" d="M130 100 V618"/>
+<path class="rule" d="M130 100 V602"/>
 <g transform="translate(134 92) rotate(-52)">
 <text x="0" y="0" font-size="11.5" class="dim">Link</text>
 </g>
-<path class="rule" d="M155 100 V618"/>
+<path class="rule" d="M155 100 V602"/>
 <g transform="translate(159 92) rotate(-52)">
 <text x="0" y="0" font-size="11.5" class="dim">Simulation</text>
 </g>
-<path class="rule" d="M180 100 V618"/>
+<path class="rule" d="M180 100 V602"/>
 <g transform="translate(184 92) rotate(-52)">
 <text x="0" y="0" font-size="11.5" class="dim">See and hear</text>
 </g>
-<path class="rule" d="M205 100 V618"/>
+<path class="rule" d="M205 100 V602"/>
 <g transform="translate(209 92) rotate(-52)">
 <text x="0" y="0" font-size="11.5" class="dim">You</text>
 </g>
 <path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M205 126 C205 156.5 80 156.5 80 187"/>
 <path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M80 187 C80 217.5 80 217.5 80 248"/>
 <path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M80 248 C80 278.5 180 278.5 180 309"/>
-<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M180 309 C180 347.5 180 347.5 180 386"/>
-<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M180 386 C180 416.5 80 416.5 80 447"/>
-<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M80 447 C80 477.5 180 477.5 180 508"/>
-<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M180 508 C180 538.5 205 538.5 205 569"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M180 309 C180 339.5 180 339.5 180 370"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M180 370 C180 400.5 80 400.5 80 431"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M80 431 C80 461.5 180 461.5 180 492"/>
+<path class="rule" style="stroke:var(--ink);stroke-width:1.6" d="M180 492 C180 522.5 205 522.5 205 553"/>
 <circle class="you" cx="205" cy="126" r="9.5"/>
 <text x="205" y="130" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">1</text>
 <text x="236" y="130" font-size="13" class="you" font-weight="650">You</text>
-<text x="236" y="146" font-size="13">Press T, or click on the clock, and pick how long.</text>
+<text x="236" y="146" font-size="13">Press T or click on the clock, and pick how long.</text>
 <text x="236" y="161" font-size="10.5" class="mono dim">web/src/ui/timer/timerScreen.tsx  TimerScreen</text>
 <circle class="service" cx="80" cy="187" r="9.5"/>
 <text x="80" y="191" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">2</text>
 <text x="236" y="191" font-size="13" class="service" font-weight="650">Actions</text>
-<text x="236" y="207" font-size="13">Writes it in the log and sets the timer.</text>
+<text x="236" y="207" font-size="13">Logs it and sets the timer.</text>
 <text x="236" y="222" font-size="10.5" class="mono dim">server/src/actions/officeActions.ts  run</text>
 <circle class="service" cx="80" cy="248" r="9.5"/>
 <text x="80" y="252" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">3</text>
 <text x="236" y="252" font-size="13" class="service" font-weight="650">Timer</text>
-<text x="236" y="268" font-size="13">Runs on the server. Close the page or start the office again, and it goes on.</text>
+<text x="236" y="268" font-size="13">Runs on the server, so it keeps going if you close the page or restart the office.</text>
 <text x="236" y="283" font-size="10.5" class="mono dim">server/src/timer/timerService.ts  begin</text>
 <circle class="screen" cx="180" cy="309" r="9.5"/>
 <text x="180" y="313" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">4</text>
 <text x="236" y="313" font-size="13" class="screen" font-weight="650">Clock and corner</text>
-<text x="236" y="329" font-size="13">The clock on the wall shows a slice for the time that is left, the corner counts</text>
-<text x="236" y="345" font-size="13">down.</text>
-<text x="236" y="360" font-size="10.5" class="mono dim">web/src/view/room/clock.ts  show</text>
-<circle class="screen" cx="180" cy="386" r="9.5"/>
-<text x="180" y="390" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">5</text>
-<text x="236" y="390" font-size="13" class="screen" font-weight="650">Sound</text>
-<text x="236" y="406" font-size="13">Doesn't ring when somebody needs you. They wait at the board as always.</text>
-<text x="236" y="421" font-size="10.5" class="mono dim">web/src/sound/callForYou.ts  hear</text>
-<circle class="service" cx="80" cy="447" r="9.5"/>
-<text x="80" y="451" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">6</text>
-<text x="236" y="451" font-size="13" class="service" font-weight="650">Timer</text>
-<text x="236" y="467" font-size="13">Time is up. Counts the minutes and writes it in the log.</text>
-<text x="236" y="482" font-size="10.5" class="mono dim">server/src/timer/timerService.ts  #ring</text>
-<circle class="screen" cx="180" cy="508" r="9.5"/>
-<text x="180" y="512" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">7</text>
-<text x="236" y="512" font-size="13" class="screen" font-weight="650">Timer bell</text>
-<text x="236" y="528" font-size="13">Rings on every open page.</text>
-<text x="236" y="543" font-size="10.5" class="mono dim">web/src/sound/timerBell.ts  hear</text>
-<circle class="you" cx="205" cy="569" r="9.5"/>
-<text x="205" y="573" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">8</text>
-<text x="236" y="573" font-size="13" class="you" font-weight="650">You</text>
-<text x="236" y="589" font-size="13">See who came to need you in the meantime, and go there or take a break.</text>
-<text x="236" y="604" font-size="10.5" class="mono dim">web/src/ui/timer/meanwhile.tsx  Meanwhile</text></svg>
+<text x="236" y="329" font-size="13">The clock on the wall shows how much is left, and there's a countdown in the corner.</text>
+<text x="236" y="344" font-size="10.5" class="mono dim">web/src/view/room/clock.ts  show</text>
+<circle class="screen" cx="180" cy="370" r="9.5"/>
+<text x="180" y="374" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">5</text>
+<text x="236" y="374" font-size="13" class="screen" font-weight="650">Sound</text>
+<text x="236" y="390" font-size="13">Doesn't ding when somebody needs you. They still go wait at the board like normal.</text>
+<text x="236" y="405" font-size="10.5" class="mono dim">web/src/sound/callForYou.ts  hear</text>
+<circle class="service" cx="80" cy="431" r="9.5"/>
+<text x="80" y="435" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">6</text>
+<text x="236" y="435" font-size="13" class="service" font-weight="650">Timer</text>
+<text x="236" y="451" font-size="13">When the time's up, it adds up the minutes and logs it.</text>
+<text x="236" y="466" font-size="10.5" class="mono dim">server/src/timer/timerService.ts  #ring</text>
+<circle class="screen" cx="180" cy="492" r="9.5"/>
+<text x="180" y="496" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">7</text>
+<text x="236" y="496" font-size="13" class="screen" font-weight="650">Timer bell</text>
+<text x="236" y="512" font-size="13">Rings on every page you have open.</text>
+<text x="236" y="527" font-size="10.5" class="mono dim">web/src/sound/timerBell.ts  hear</text>
+<circle class="you" cx="205" cy="553" r="9.5"/>
+<text x="205" y="557" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--card)">8</text>
+<text x="236" y="557" font-size="13" class="you" font-weight="650">You</text>
+<text x="236" y="573" font-size="13">See who needed you in the meantime, then go talk to them or take a break.</text>
+<text x="236" y="588" font-size="10.5" class="mono dim">web/src/ui/timer/meanwhile.tsx  Meanwhile</text></svg>

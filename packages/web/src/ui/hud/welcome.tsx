@@ -9,9 +9,9 @@ export function Welcome() {
   if (teams.length === 0) {
     return (
       <p class="hud-welcome">
-        This is your office. Walk up to an empty desk, or to a door at either end of the back wall, to connect {whatToConnect(store)}.{" "}
-        <span class="with-keys">The mouse wheel zooms out.</span>
-        <span class="by-touch">Push with your thumb to walk, pinch to zoom.</span>
+        This is your office. To connect {whatToConnect(store)},{" "}
+        <span class="with-keys">click on a door in the back wall or on an empty desk, or walk there and press E.</span>
+        <span class="by-touch">tap on a door in the back wall or on an empty desk. Push with your thumb to walk, pinch to zoom.</span>
       </p>
     );
   }
