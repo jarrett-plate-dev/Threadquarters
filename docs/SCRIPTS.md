@@ -22,7 +22,8 @@ The Python scripts and the page share names: clips, sounds, pieces of furniture.
 |---|---|---|---|
 | Clip names and seconds | `tools/assets/people/clips.py` | `simulation/pose.ts` | `tests/assets.test.ts`, and the page when it loads a person |
 | Sound names and versions | `tools/assets/build_sounds.py` | `sound/sounds.ts` | `tests/assets.test.ts` |
-| The folder with the people | `tools/ready/people.mjs` | `packages/server/src/config.ts` | `tests/ready.test.ts` |
+| What the simple people do instead of a recording | `tools/assets/people/stand_ins.py` | `tools/assets/people/clips.py` | `tests/assets.test.ts` |
+| The folder for people of your own | `tools/ready/people.mjs` | `packages/server/src/config.ts` | `tests/ready.test.ts` |
 | Folders, files and functions in the drawings | the code | `tools/docs` | `tests/diagrams.test.ts` |
 
 How to run the asset scripts: [ASSETS.md](ASSETS.md).

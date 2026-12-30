@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 
 const root = join(import.meta.dirname, "..", "..", "..");
@@ -6,8 +7,10 @@ const root = join(import.meta.dirname, "..", "..", "..");
 export const dataDir = process.env["OFFICE_DATA"] ?? join(root, ".local");
 export const databaseFile = join(dataDir, "office.db");
 export const webDir = join(root, "packages", "web", "dist");
-/** The people's bodies and movements. They aren't in the repository, see docs/ASSETS.md. Git-ignored. */
-export const peopleDir = join(root, "agent-office-people");
+/** People of your own, if you put any there. Git-ignored, see docs/ASSETS.md. */
+export const ownPeopleDir = join(root, "agent-office-people");
+/** Everybody's bodies and movements: your own, or else the simple ones that come with the project. */
+export const peopleDir = existsSync(join(ownPeopleDir, "you.glb")) ? ownPeopleDir : join(root, "packages", "web", "public", "people");
 export const port = Number(process.env["OFFICE_PORT"] ?? 4180);
 /** This PC only. Your other devices come in through Tailscale, see gateway/trust.ts. */
 export const host = "127.0.0.1";

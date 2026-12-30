@@ -5,6 +5,8 @@ import { OutdatedModelError, loadModel } from "../shared/models.ts";
 import { CLIPS, isGesture } from "./clips.ts";
 
 const COLLEAGUES = ["marcus", "anna", "daniel", "grace", "victor"];
+/** Each has a .glb file. */
+export const PEOPLE: readonly string[] = ["you", ...COLLEAGUES];
 /** Red is yours alone, so you find yourself from above. */
 const YOUR_SHIRT = "#b0392f";
 /** No dark red among them: under a desk lamp that is yours. */
@@ -35,7 +37,7 @@ export class Wardrobe {
   }
 
   static async open(): Promise<Wardrobe> {
-    const [you, ...colleagues] = await Promise.all(["you", ...COLLEAGUES].map(load));
+    const [you, ...colleagues] = await Promise.all(PEOPLE.map(load));
     return new Wardrobe(you!, colleagues);
   }
 

@@ -2,15 +2,17 @@
 
 A top-down office where your coding agents are people. You walk around, see who is working and on what, answer whoever needs you, and put new agents to work from a whiteboard. T3 Code is the first tool it knows.
 
-![The office at night: the Windows team on the left, the Mac team on the right, a meeting table between them](docs/office.png)
+![The office at night: the Windows team on the left, the Mac team on the right, a library, a workshop and a lab in front](docs/office.png)
+
+It runs on your own computer, in your browser, and needs no account of its own.
 
 ## Start
 
-You need three things:
+You need three things on your computer:
 
-- [Node](https://nodejs.org) 24 or newer, and [Git](https://git-scm.com).
-- T3 Code on this computer, opened at least once.
-- `agent-office-people.zip`: the people who sit at the desks. They aren't on GitHub, so ask whoever showed you the office.
+- [Node](https://nodejs.org) 24 or newer
+- [Git](https://git-scm.com)
+- [T3 Code](https://t3.codes), opened at least once
 
 **1. Get the project.** In a terminal:
 
@@ -19,37 +21,42 @@ git clone https://github.com/jarrett-plate-dev/agent-office.git
 cd agent-office
 ```
 
-**2. Put the people in.** Move `agent-office-people.zip` into the `agent-office` folder you just got, next to this README. You don't have to unzip it.
-
-```
-agent-office/
-├── agent-office-people.zip    <- here
-├── docs/
-├── packages/
-├── tools/
-├── package.json
-└── README.md
-```
-
-**3. Open the office.**
+**2. Open the office.**
 
 ```
 npm start
 ```
 
-The first time this takes a little longer: it fetches what it needs and unzips the people. When it says `Agent Office: http://127.0.0.1:4180`, open that address in your browser. The office stays open as long as the terminal does; Ctrl + C closes it.
+The first time this takes a little longer, because it fetches what it needs. When it says `Agent Office: http://127.0.0.1:4180`, open that address in your browser. The office stays open as long as the terminal does; Ctrl + C closes it.
 
-**4. Connect T3 Code.** Keep its app open. In the office nobody works yet, and both doors are locked. Walk with W, A, S and D to a door or to any empty desk, press E, and connect the T3 Code on this computer with one click. Your agents walk in and sit down on the side where you stood. The other side is for [another computer](#the-agents-of-another-computer), if you have one.
+**3. Look around.** You stand in an empty office. Nobody works here yet, and both doors are locked.
 
-![The first day: you at the computer on an empty desk, connecting T3 Code](docs/connect.png)
+![The first day: an empty office, with a locked door at each end of the back wall](docs/first-day.png)
+
+Walk with W, A, S and D or the arrow keys. The mouse wheel takes you closer or further away.
+
+**4. Let your agents in.** Keep T3 Code open. Click on a door or on any empty desk, or walk there and press E. This opens:
+
+![Connecting: you at a desk, with a button for this computer and a box for the pairing link of another one](docs/connect.png)
+
+| Your agents are | Do this |
+|---|---|
+| On this computer | Click the red button, **Connect T3 Code on** and the name of your system. That's all: no code and no link |
+| On another computer | Run the command it shows over there, and paste the pairing link that comes out. Both computers need Tailscale: [all steps](#the-agents-of-another-computer) |
+
+Your agents come in through the door and sit down on that side of the room. The other side stays free for a second computer, if you have one.
 
 T3 Code makes a key for the office, which can read and steer your threads and nothing else. It lasts 90 days. After that the office says so, and one click makes a new one.
 
-From now on `npm start` is all you need. For a newer version, run `git pull` first.
+From now on `npm start` is all you need: the office stays connected. For a newer version, run `git pull` first.
 
-Want to look around before you connect anything? `npm run demo` opens the office with two pretend teams. Nothing in them is real, so you can try everything out. It needs the people too.
+### Just looking
 
-Everything of yours is in `.local/`: your keys, the log, your notes and the filing cabinet. Git leaves that folder alone, so it never ends up on GitHub.
+`npm run demo` opens the office with two pretend teams, without T3 Code. Nothing in them is real, so you can try everything out. `npm run demo -- empty` starts it on the first day, to try connecting too.
+
+### What stays on your computer
+
+The office only listens on your own computer. The one way in from outside is for [your own phone](#on-your-phone), and only if you set it up. Everything of yours is in the folder `.local/`: your keys, the log, your notes and the filing cabinet. Git leaves that folder alone, so it never ends up on GitHub, also when you share your copy.
 
 ### If it doesn't work
 
@@ -57,10 +64,10 @@ Everything of yours is in `.local/`: your keys, the log, your notes and the fili
 |---|---|
 | `npm` isn't recognized, or not found | Install [Node](https://nodejs.org), then open a new terminal |
 | “Running scripts is disabled on this system” | Windows PowerShell does that. Type `npm.cmd start` instead |
-| “The people are missing” | Step 2. The message shows the exact folder |
+| “Agent Office needs Node 24 or newer” | Get the newest from [nodejs.org](https://nodejs.org), then open a new terminal |
 | “Port 4180 is taken” | The office is already open in another terminal. If something else uses that port, take another one: `$env:OFFICE_PORT=4181; npm start` in PowerShell, `OFFICE_PORT=4181 npm start` on a Mac |
 | “Can't find T3 Code on this computer” | Open T3 Code's own app once, then try again |
-| Git can't find the project | It is private. Accept the invitation from GitHub first, and sign in with that account when Git asks |
+| “The people in agent-office-people don't fit” | You use [people of your own](#other-people), and they are too old for this version. Take that folder and its zip away, and start again |
 
 It was built and is used on Windows, with T3 Code 0.1.16. It should run on a Mac and on Linux too, but nobody has tried that yet.
 
@@ -78,8 +85,8 @@ It was built and is used on Windows, with T3 Code 0.1.16. It should run on a Mac
 | The poster, by the couch | [Fight night](#jokes). |
 | The sign, in front | [The shop](#coins-and-the-shop). |
 | Beds, bookcases, benches, the punching bag and so on | Press X to use one yourself. |
-| The doors | One for each team. The sign above says how it's going there. At a locked one you connect a computer, and its team comes in. |
-| An empty desk | While a side of the room has no team yet, you can sit down at any free computer there and connect one. |
+| The doors | One for each team. The sign above says how it's going there. Click on a locked one, or press E there, to connect a computer. Then its team comes in. |
+| An empty desk | While a side of the room has no team yet, you can connect one at any free computer there, the same way as at its door. |
 
 What people do tells you how it's going:
 
@@ -104,7 +111,7 @@ How many are looking something up, building and testing is on the floor of each 
 
 You hear steps, doors and drawers from where you stand, and a chime when somebody starts to need you, also from another tab. M turns the sound off.
 
-The mouse wheel takes you closer or further away, and next time you start from there.
+The office remembers how close you were, and next time you start from there.
 
 These work from anywhere; H shows all keys:
 
@@ -193,7 +200,7 @@ In the middle of the workshop they build a rocket. A thousand coins earned, and 
 
 ### Jokes
 
-![Two agents in the ring about tabs or spaces, and a kick that ends the discussion](docs/fight.png)
+![Two agents in the ring about tabs or spaces, and everybody around it](docs/fight.png)
 
 | Key | Does |
 |---|---|
@@ -202,7 +209,7 @@ In the middle of the workshop they build a rocket. A thousand coins earned, and 
 | B | Sets a desk on fire. It spreads, people panic, and R puts it out. Otherwise the sprinklers do |
 | V | Fight night: pick two agents and what they can't agree on. They really go at it, and the winner is drawn by lot |
 
-![A burning desk, and somebody running from it](docs/fire.png)
+![A burning desk, and you next to it](docs/fire.png)
 
 The real agents never notice any of this, and none of it is in the logbook.
 
@@ -217,11 +224,26 @@ The agents of T3 Code on your Mac, or any other computer of yours, work in the s
    t3 pair --tailscale --scope orchestration:read --scope orchestration:operate --label Agent-Office
    ```
 
-3. Press E at the locked door or at an empty desk beside it, or press H and pick “Connect another computer”. Paste the link it printed. The link works once, for five minutes.
+3. In the office, click on the locked door or on an empty desk beside it, or walk there and press E. You also get there with H and “Connect another computer”. Paste the pairing link that the command printed, and give that computer a name for the sign over its door. The link works once, for five minutes.
 
 If `t3 pair` says that port 443 already serves something else, another app on that computer uses it. Leave that app alone, add `--tailscale-serve-port 4443` to the command, and allow `tcp:4443` in step 1 instead.
 
 T3 Code gives such a key for 30 days. After that the office says so, and you do steps 2 and 3 again. When the other computer is asleep, its side of the room goes dark, and the office keeps trying until it wakes.
+
+## Other people
+
+Six people come with the project. If you have others, the office takes those instead: put `agent-office-people.zip` next to this README, without unzipping it, and run `npm start` again.
+
+```
+agent-office/
+├── agent-office-people.zip    <- here
+├── docs/
+├── packages/
+├── package.json
+└── README.md
+```
+
+To go back, take the zip and the folder `agent-office-people` away. How to make people of your own: [Assets](docs/ASSETS.md).
 
 ## On your phone
 

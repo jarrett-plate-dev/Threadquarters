@@ -22,7 +22,7 @@ export const GROUPS: { title: string; heads: [string, string, string]; rows: Row
     rows: [
       { layer: "service", from: "npm start", fromAbout: "Every day. The first time nobody is there yet: you connect T3 Code inside", script: `${NODE}/main.ts`, about: "Gets everything ready, builds the page, then opens the office for the T3 Code on each of your computers", result: "127.0.0.1:4180", resultAbout: "Saves in .local: office.db and your keys" },
       { layer: "service", from: "npm run demo", fromAbout: "To try things out. Add “-- empty” for the first day, or “-- alone” to find one door locked", script: `${NODE}/demo.ts`, about: "The same with two pretend teams", result: "127.0.0.1:4180", resultAbout: "Saves nothing, costs nothing" },
-      { layer: "shared", from: "Either of them", fromAbout: "By itself, before anything else", script: "tools/ready/ready.mjs", about: "Checks Node, fetches the packages the first time, and unzips the people", result: "agent-office-people/", resultAbout: "Or it says what is missing, and what to do" },
+      { layer: "shared", from: "Either of them", fromAbout: "By itself, before anything else", script: "tools/ready/ready.mjs", about: "Checks Node, fetches the packages the first time, and unzips people of your own, if you have any", result: "node_modules/", resultAbout: "Or it says what is missing, and what to do" },
     ],
   },
   {
@@ -39,8 +39,8 @@ export const GROUPS: { title: string; heads: [string, string, string]; rows: Row
     title: "Making people, furniture and sounds",
     heads: ["Goes in", "It runs", "Comes out, and who uses it"],
     rows: [
-      { layer: "life", from: "Mixamo people", fromAbout: "Six of them. Their shirts become plain cloth to dye", script: "tools/assets/build_people.py", about: "people/bodies.py makes one light body of each", result: "Six .glb files", resultAbout: "view/people/wardrobe.ts" },
-      { layer: "life", from: "Movements", fromAbout: "Mixamo recordings, and moves.py and poses.py, made by hand", script: "tools/assets/build_people.py", about: "people/clips.py gives every body the same 70 clips", result: "Clips inside the .glb", resultAbout: "simulation/pose.ts says when" },
+      { layer: "life", from: "Nothing, or Mixamo people", fromAbout: "Six simple ones made from numbers, or six from Mixamo", script: "tools/assets/build_people.py", about: "people/figures.py makes the simple ones, people/bodies.py the others", result: "Six .glb files", resultAbout: "view/people/wardrobe.ts" },
+      { layer: "life", from: "Movements", fromAbout: "Made by hand in moves.py, poses.py and stand_ins.py, or Mixamo recordings", script: "tools/assets/build_people.py", about: "people/clips.py gives every body the same 70 clips", result: "Clips inside the .glb", resultAbout: "simulation/pose.ts says when" },
       { layer: "screen", from: "Quaternius furniture", fromAbout: "And a revolver. Free for anything", script: "tools/assets/build_furniture.py", about: "Life size, one named piece each", result: "furniture.glb", resultAbout: "view/room/furnitureShop.ts" },
       { layer: "screen", from: "Kenney sounds", fromAbout: "Free for anything", script: "tools/assets/build_sounds.py", about: "Cut, layered and levelled. cartoon.py works out the whistles, bangs, flames and cheers", result: "public/sounds/*.mp3", resultAbout: "sound/speaker.ts" },
     ],

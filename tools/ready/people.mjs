@@ -1,4 +1,4 @@
-/** The people come as a zip in the project's folder, or already unzipped. */
+/** Other people than the ones that come with the project: as a zip in its folder, or already unzipped. The office does without. */
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -6,7 +6,7 @@ import { join } from "node:path";
 /** The folder the office takes them from, see packages/server/src/config.ts, and the name of the zip. */
 export const PEOPLE = "agent-office-people";
 
-/** Whether they are in. A zip that is newer than who is there replaces them. */
+/** Whether there are any. A zip that is newer than who is there replaces them. */
 export function bringInPeople(root) {
   const zip = join(root, `${PEOPLE}.zip`);
   const folder = join(root, PEOPLE);

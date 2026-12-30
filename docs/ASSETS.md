@@ -1,10 +1,11 @@
 # People, movements, furniture and sounds
 
-You need this page to change how people look or move, or to add a sound. To use the office, get `agent-office-people.zip`: the [README](../README.md#start) says where it goes.
+You need this page to change how people look or move, or to add a sound. To use the office you need none of it.
 
 | What | Where | In the repository |
 |---|---|---|
-| The six people with all their movements | `agent-office-people/` | No. They come from Mixamo, whose terms keep them out of it |
+| Six simple people with all their movements | `packages/web/public/people` | Yes |
+| Six more lifelike ones, from Mixamo | `agent-office-people/` | No, their terms keep them out of it. When this folder is there, the office takes them instead of the simple ones |
 | Furniture | `packages/web/public/models/furniture.glb` | Yes |
 | Sounds | `packages/web/public/sounds` | Yes |
 
@@ -13,15 +14,16 @@ You need this page to change how people look or move, or to add a sound. To use 
 People and furniture need [Blender](https://www.blender.org) 5.3, sounds need Python and [ffmpeg](https://ffmpeg.org). On Windows Python is called `py`.
 
 ```
-blender -b --factory-startup --python tools/assets/build_people.py -- agent-office-people docs/moves daniel
-blender -b --factory-startup --python tools/assets/build_people.py -- agent-office-people
+blender -b --factory-startup --python tools/assets/build_people.py -- simple packages/web/public/people docs/moves daniel
+blender -b --factory-startup --python tools/assets/build_people.py -- simple packages/web/public/people
+blender -b --factory-startup --python tools/assets/build_people.py -- mixamo agent-office-people
 blender -b --factory-startup --python tools/assets/build_furniture.py -- packages/web/public/models
 python3 -I tools/assets/build_sounds.py packages/web/public/sounds
 ```
 
-The first line builds one person and draws the strips below, to look a change over. The second builds all six.
+The first line builds one person and draws the strips below, to look a change over. The second builds all six, from nothing but the scripts. The third builds the ones from Mixamo, and needs the downloads below.
 
-After a change to the people, everybody who uses the office needs the new ones. In PowerShell, or in a Mac's Terminal, this makes the zip:
+After a change to a movement, build both sets, or people from the older one don't fit any more. To take the ones from Mixamo to another computer of yours, make a zip in PowerShell or in a Mac's Terminal, and put it next to the README there:
 
 ```
 cd agent-office-people
@@ -30,7 +32,7 @@ tar -a -cf ../agent-office-people.zip *
 
 ### What to download first
 
-Each kind has its own folder in `asset-sources/`, which git leaves alone:
+Nothing, for the simple people. For the rest, each kind has its own folder in `asset-sources/`, which git leaves alone:
 
 | Folder in `asset-sources/` | What goes in | From |
 |---|---|---|
@@ -54,17 +56,17 @@ From Mixamo take FBX, characters in their T-pose and movements at 30 frames a se
 
 ## Movements
 
-Each strip is one clip, from left to right.
+Each strip is one clip, from left to right, done by Daniel, one of the simple people. All of theirs are made by hand. Those from Mixamo do some of them as a recording, and then the table names it.
 
 | Movement | When you see it | Where it comes from |
 |---|---|---|
 | **run**<br><img src="moves/daniel/run.png" width="330" alt=""> | You, walking around | Made by hand |
 | **walk**<br><img src="moves/daniel/walk.png" width="330" alt=""> | Everybody else | Made by hand |
 | **carry**<br><img src="moves/daniel/carry.png" width="330" alt=""> | Taking a note to the board or a paper to the cabinet | Made by hand |
-| **post**<br><img src="moves/daniel/post.png" width="330" alt=""> | Putting the note up | Mixamo: Pointing |
-| **file**<br><img src="moves/daniel/file.png" width="330" alt=""> | Filing advice in the bottom drawer | Mixamo: Looking Through Files Low, with the long middle cut out |
+| **post**<br><img src="moves/daniel/post.png" width="330" alt=""> | Putting the note up | Made by hand, or Mixamo: Pointing |
+| **file**<br><img src="moves/daniel/file.png" width="330" alt=""> | Filing advice in the bottom drawer | Made by hand, or Mixamo: Looking Through Files Low, with the long middle cut out |
 | **talk**<br><img src="moves/daniel/talk.png" width="330" alt=""> | A helper telling its lead how it went | Made by hand |
-| **yell**<br><img src="moves/daniel/yell.png" width="330" alt=""> | Somebody whose work just failed | Mixamo: Yelling Out, on a chair |
+| **yell**<br><img src="moves/daniel/yell.png" width="330" alt=""> | Somebody whose work just failed | Made by hand, or Mixamo: Yelling Out, on a chair |
 | **drink**<br><img src="moves/daniel/drink.png" width="330" alt=""> | Coffee, now and then | Made by hand |
 | **stretch**, **stretch-seated**<br><img src="moves/daniel/stretch.png" width="165" alt=""><img src="moves/daniel/stretch-seated.png" width="165" alt=""> | Now and then, you as well when you stand still | Made by hand |
 | **stand**<br><img src="moves/daniel/stand.png" width="230" alt=""> | Nothing to do | Made by hand |
@@ -87,25 +89,25 @@ Each strip is one clip, from left to right.
 | **shoot**<br><img src="moves/daniel/shoot.png" width="330" alt=""> | You, pulling the trigger | Made by hand |
 | **glitch**, **glitch-seated**<br><img src="moves/daniel/glitch.png" width="165" alt=""><img src="moves/daniel/glitch-seated.png" width="165" alt=""> | Whoever you hit, just before they fall apart | Made by hand |
 | **reboot**<br><img src="moves/daniel/reboot.png" width="330" alt=""> | Starting up again on the chair | Made by hand |
-| **guard**<br><img src="moves/daniel/guard.png" width="330" alt=""> | In the ring, between two blows | Mixamo: Boxing |
-| **one-two**<br><img src="moves/daniel/one-two.png" width="330" alt=""> | In the ring | Mixamo: Punch Combo |
-| **body-hook**<br><img src="moves/daniel/body-hook.png" width="330" alt=""> | In the ring | Mixamo: Hook |
-| **uppercut**<br><img src="moves/daniel/uppercut.png" width="330" alt=""> | In the ring | Mixamo: the first half of Punch To Elbow Combo |
-| **elbow**<br><img src="moves/daniel/elbow.png" width="330" alt=""> | In the ring | Mixamo: the second half of it |
-| **side-kick**<br><img src="moves/daniel/side-kick.png" width="330" alt=""> | In the ring | Mixamo: Side Kick |
-| **high-kick**<br><img src="moves/daniel/high-kick.png" width="330" alt=""> | In the ring | Mixamo: Mma Kick |
-| **slip**<br><img src="moves/daniel/slip.png" width="330" alt=""> | A fist that misses | Mixamo: Right Block |
-| **duck**<br><img src="moves/daniel/duck.png" width="330" alt=""> | A high kick that misses | Mixamo: Dodging |
-| **struck**<br><img src="moves/daniel/struck.png" width="330" alt=""> | A fist, an elbow or a foot in the face | Mixamo: Head Hit |
+| **guard**<br><img src="moves/daniel/guard.png" width="330" alt=""> | In the ring, between two blows | Made by hand, or Mixamo: Boxing |
+| **one-two**<br><img src="moves/daniel/one-two.png" width="330" alt=""> | In the ring | Made by hand, or Mixamo: Punch Combo |
+| **body-hook**<br><img src="moves/daniel/body-hook.png" width="330" alt=""> | In the ring | Made by hand, or Mixamo: Hook |
+| **uppercut**<br><img src="moves/daniel/uppercut.png" width="330" alt=""> | In the ring | Made by hand, or Mixamo: the first half of Punch To Elbow Combo |
+| **elbow**<br><img src="moves/daniel/elbow.png" width="330" alt=""> | In the ring | Made by hand, or Mixamo: the second half of it |
+| **side-kick**<br><img src="moves/daniel/side-kick.png" width="330" alt=""> | In the ring | Made by hand, or Mixamo: Side Kick |
+| **high-kick**<br><img src="moves/daniel/high-kick.png" width="330" alt=""> | In the ring | Made by hand, or Mixamo: Mma Kick |
+| **slip**<br><img src="moves/daniel/slip.png" width="330" alt=""> | A fist that misses | Made by hand, or Mixamo: Right Block |
+| **duck**<br><img src="moves/daniel/duck.png" width="330" alt=""> | A high kick that misses | Made by hand, or Mixamo: Dodging |
+| **struck**<br><img src="moves/daniel/struck.png" width="330" alt=""> | A fist, an elbow or a foot in the face | Made by hand, or Mixamo: Head Hit |
 | **winded**<br><img src="moves/daniel/winded.png" width="330" alt=""> | A hook in the stomach | Made by hand |
-| **reeling**<br><img src="moves/daniel/reeling.png" width="330" alt=""> | An uppercut or a side kick | Mixamo: Receiving An Uppercut |
-| **roundhouse**<br><img src="moves/daniel/roundhouse.png" width="330" alt=""> | The end of a fight | Mixamo: Roundhouse Kick |
-| **flip-kick**<br><img src="moves/daniel/flip-kick.png" width="330" alt=""> | The end of a fight | Mixamo: Flip Kick |
-| **spin-kick**<br><img src="moves/daniel/spin-kick.png" width="330" alt=""> | The end of a fight | Mixamo: Kicking 2 |
-| **rising-uppercut**<br><img src="moves/daniel/rising-uppercut.png" width="330" alt=""> | The end of a fight | Mixamo: Surprise Uppercut |
-| **knocked-out**<br><img src="moves/daniel/knocked-out.png" width="330" alt=""> | Going down after a roundhouse or a flip kick | Mixamo: Knocked Out |
-| **flung**<br><img src="moves/daniel/flung.png" width="330" alt=""> | Going down after a spin kick | Mixamo: Getting Hit Backwards |
-| **launched**<br><img src="moves/daniel/launched.png" width="330" alt=""> | Going down after a rising uppercut | Mixamo: the other half of Surprise Uppercut |
+| **reeling**<br><img src="moves/daniel/reeling.png" width="330" alt=""> | An uppercut or a side kick | Made by hand, or Mixamo: Receiving An Uppercut |
+| **roundhouse**<br><img src="moves/daniel/roundhouse.png" width="330" alt=""> | The end of a fight | Made by hand, or Mixamo: Roundhouse Kick |
+| **flip-kick**<br><img src="moves/daniel/flip-kick.png" width="330" alt=""> | The end of a fight | Made by hand, or Mixamo: Flip Kick |
+| **spin-kick**<br><img src="moves/daniel/spin-kick.png" width="330" alt=""> | The end of a fight | Made by hand, or Mixamo: Kicking 2 |
+| **rising-uppercut**<br><img src="moves/daniel/rising-uppercut.png" width="330" alt=""> | The end of a fight | Made by hand, or Mixamo: Surprise Uppercut |
+| **knocked-out**<br><img src="moves/daniel/knocked-out.png" width="330" alt=""> | Going down after a roundhouse or a flip kick | Made by hand, or Mixamo: Knocked Out |
+| **flung**<br><img src="moves/daniel/flung.png" width="330" alt=""> | Going down after a spin kick | Made by hand, or Mixamo: Getting Hit Backwards |
+| **launched**<br><img src="moves/daniel/launched.png" width="330" alt=""> | Going down after a rising uppercut | Made by hand, or Mixamo: the other half of Surprise Uppercut |
 | **victory**<br><img src="moves/daniel/victory.png" width="330" alt=""> | Being right | Made by hand |
 | **cheer**<br><img src="moves/daniel/cheer.png" width="330" alt=""> | Everybody around the ring | Made by hand |
 | **panic**<br><img src="moves/daniel/panic.png" width="330" alt=""> | Whose desk is on fire | Made by hand: **run**, with both arms in the air |
@@ -131,15 +133,17 @@ Each strip is one clip, from left to right.
 
 | File in `tools/assets/people` | Holds |
 |---|---|
-| `clips.py` | The list: each clip's name, seconds and how it's made. For a recording, which part of it and how fast. Turns all three kinds into the same sort of clip |
+| `clips.py` | The list: each clip's name, seconds and how it's made. For a recording, which part of it and how fast. Turns all of them into the same sort of clip |
 | `moves.py` | Movements made by hand, moment by moment: where the hips, hands and feet are |
 | `reach.py` | What that is written in: bends arms and legs so hands and feet end up there, and turns palms and curls fingers if a pose asks for it |
 | `poses.py` | Walking, sitting, typing and the like, worked out by formula |
-| `bodies.py` | The six bodies, small enough for a browser, with a shirt that takes a colour |
+| `stand_ins.py` | What the simple people do where the others have a recording: the fights, and a few things at work |
+| `figures.py` | The six simple people: their bones, bodies, hair and clothes, point by point |
+| `bodies.py` | The six from Mixamo, made small enough for a browser, with a shirt that takes a colour |
 
-To add one: a line in `clips.py`, the same name and seconds in `packages/web/src/simulation/pose.ts`, and build all six. `npm run check` says when the two differ.
+To add one: a line in `clips.py`, the same name and seconds in `packages/web/src/simulation/pose.ts`, and build all six. If it is a recording, `stand_ins.py` needs one made by hand as well. `npm run check` says when something is missing or differs.
 
-A blow also has to arrive. `packages/web/src/simulation/fightMoves.ts` holds when each one lands, how far it reaches, and what it does to the other. `footwork.ts` puts the two at that distance at that moment.
+A blow also has to arrive. `packages/web/src/simulation/fightMoves.ts` holds when each one lands, how far it reaches, and what it does to the other. `footwork.ts` puts the two at that distance at that moment. The numbers were measured on the recordings, and those in `stand_ins.py` are made to arrive at the same place and time.
 
 ## Sounds
 
@@ -151,8 +155,8 @@ The radio's music isn't in the repository. It comes straight from the stations i
 
 | What | From | Terms |
 |---|---|---|
-| People, and the movements marked Mixamo above | Mixamo (Adobe) | Free to use in a project. Not to be passed on as loose files, so they stay out of the repository |
-| Every other movement | `moves.py` and `poses.py` | Part of this project |
+| The simple people and all they do | `figures.py`, `moves.py`, `poses.py` and `stand_ins.py` | Part of this project |
+| The other people, and the recordings named above | Mixamo (Adobe) | Free to use in a project. Not to be passed on as loose files, so they stay out of the repository |
 | Recorded sounds | Kenney: Impact Sounds, Interface Sounds, RPG Audio | CC0, free for anything |
 | Whistle, spring, bang, flames, crowd and the like, and the pets' voices | `cartoon.py` and `animals.py` | Part of this project |
 | Furniture | Quaternius, Ultimate House Interior Pack | CC0, free for anything |

@@ -6,11 +6,9 @@ node_modules/
 dist/
 __pycache__/
 
-# The people, from Mixamo, which may not be passed on as loose files. See docs/ASSETS.md
+# People of your own. Those from Mixamo may not be passed on as loose files, see docs/ASSETS.md
 /agent-office-people/
 /agent-office-people*.zip
-/packages/web/public/models/*
-!/packages/web/public/models/furniture.glb
 
 # Downloads that people, furniture and sounds are made from
 /asset-sources/

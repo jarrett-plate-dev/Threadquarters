@@ -1,18 +1,18 @@
 /**
  * Runs before the office opens, so a fresh copy needs nothing but `npm start`. Checks Node, fetches the packages,
- * and puts the people in their place. Not TypeScript: an old Node has to be able to say that it is too old.
+ * and unzips people of your own, if you have any. Not TypeScript: an old Node has to be able to say that it is too old.
  */
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, statSync, utimesSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { PEOPLE, bringInPeople } from "./people.mjs";
+import { bringInPeople } from "./people.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 checkNode();
 fetchPackages();
-checkPeople();
+bringInPeople(root);
 
 function checkNode() {
   const { engines } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
@@ -33,17 +33,6 @@ function fetchPackages() {
   if (status !== 0) stop("The packages couldn't be fetched. What npm said is above. Are you online?");
   const now = new Date();
   utimesSync(fetched, now, now);
-}
-
-function checkPeople() {
-  if (bringInPeople(root)) return;
-  stop(`The people are missing. They aren't on GitHub: whoever showed you Agent Office has them for you.
-
-  1. Ask for ${PEOPLE}.zip
-  2. Put it in this folder:  ${root}
-  3. Try again
-
-If you unzip it yourself, it should look like this:  ${join(root, PEOPLE, "you.glb")}`);
 }
 
 function stop(why) {

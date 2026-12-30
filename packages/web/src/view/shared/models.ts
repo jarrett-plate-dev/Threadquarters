@@ -1,12 +1,12 @@
 import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
 
-/** The people aren't part of the code, so a fresh copy has none until somebody puts them in. */
+/** Somebody brought people of their own, and not all of them are there. */
 export class MissingModelError extends Error {}
 
-/** The people are there, but from before the code learned something new. */
+/** They are all there, but from before the code learned something new. */
 export class OutdatedModelError extends Error {}
 
-/** The furniture comes with the page. The people have a folder of their own, see server/src/config.ts. */
+/** Which people the office has depends on the server, see peopleDir in its config.ts. */
 export async function loadModel(address: "/models/furniture.glb" | `/people/${string}.glb`): Promise<GLTF> {
   const response = await fetch(address);
   // The dev server answers with the page itself for a file it doesn't have.

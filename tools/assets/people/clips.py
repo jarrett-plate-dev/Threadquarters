@@ -14,6 +14,7 @@ from sources import source
 
 from . import moves, poses
 from .reach import Reacher, at
+from .stand_ins import STAND_INS
 
 FPS = 30
 FEET = ("LeftFoot", "RightFoot", "LeftToeBase", "RightToeBase")
@@ -157,10 +158,15 @@ def import_fbx(path):
     return armature, [o for o in new if o.type == "MESH"]
 
 
-def add_clips(armature):
-    """Puts every clip on the person, as a track of its own."""
-    writer = ClipWriter(armature)
+def add_clips(armature, hands=None):
+    """Puts every clip on the person, as a track of its own.
+
+    hands: an open one and a fist. Whoever brings their own gets nothing from Mixamo: stand_ins.py takes the place of the recordings.
+    """
+    writer = ClipWriter(armature, hands or hands_from_mixamo(armature))
     for name, (seconds, how) in CLIPS.items():
+        if hands and isinstance(how, Recording):
+            how = Keyed(*STAND_INS[name])
         animation = armature.animation_data_create()
         animation.action = bpy.data.actions.new(name)
         writer.write(seconds, how)
@@ -173,15 +179,27 @@ def add_clips(armature):
         track.mute = False
 
 
+def hands_from_mixamo(armature):
+    return tuple(_fingers_in(file, frame, armature.data.bones) for file, frame in (("Idle", 1), ("Punch Combo", 5)))
+
+
+def _fingers_in(file, frame, bones):
+    source, meshes = import_fbx(download(file))
+    bpy.context.scene.frame_set(frame)
+    turns = {b.name: b.matrix_basis.to_quaternion() for b in source.pose.bones if FINGER.search(b.name) and b.name in bones}
+    for o in [source, *meshes]:
+        bpy.data.objects.remove(o)
+    return turns
+
+
 class ClipWriter:
-    def __init__(self, armature):
+    def __init__(self, armature, hands):
         self.armature = armature
         self.bones = armature.pose.bones
         self.rest = {b.name: b.matrix_local.copy() for b in armature.data.bones}
         for bone in self.bones:
             bone.rotation_mode = "QUATERNION"
-        fingers = {side: self._hands_in(*source) for side, source in {"open": ("Idle", 1), "closed": ("Punch Combo", 5)}.items()}
-        self.reacher = Reacher(armature, fingers["open"], fingers["closed"])
+        self.reacher = Reacher(armature, *hands)
 
     def write(self, seconds, how):
         frames = round(seconds * FPS)
@@ -235,14 +253,6 @@ class ClipWriter:
             self._key(index)
         for o in [source, *meshes]:
             bpy.data.objects.remove(o)
-
-    def _hands_in(self, file, frame):
-        source, meshes = import_fbx(download(file))
-        bpy.context.scene.frame_set(frame)
-        turns = {b.name: b.matrix_basis.to_quaternion() for b in source.pose.bones if FINGER.search(b.name) and b.name in self.rest}
-        for o in [source, *meshes]:
-            bpy.data.objects.remove(o)
-        return turns
 
     def _reset(self):
         for bone in self.bones:

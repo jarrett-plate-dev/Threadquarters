@@ -1,10 +1,12 @@
-"""Mixamo characters -> small .glb files with every clip the office plays.
+"""People as small .glb files, with every clip the office plays. There are two sets, and either will do:
 
-  blender -b --factory-startup --python tools/assets/build_people.py -- agent-office-people [picture dir] [name ...]
+  blender -b --factory-startup --python tools/assets/build_people.py -- simple packages/web/public/people [picture dir] [name ...]
+  blender -b --factory-startup --python tools/assets/build_people.py -- mixamo agent-office-people [picture dir] [name ...]
 
-Adobe's terms allow these in a project but not as loose files, so that folder is git-ignored.
+The simple ones are made here from start to finish, and come with the project. The others are Mixamo characters. Adobe's
+terms allow those in a project but not as loose files, so their folder is git-ignored.
 With a picture dir it also draws every clip as a strip of moments, <picture dir>/<name>/<clip>.png, to look them over.
-Those in docs/moves are Daniel's. Names build only those people.
+Those in docs/moves are Daniel's, one of the simple ones. Names build only those people.
 """
 import math
 import os
@@ -15,7 +17,8 @@ import bpy
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from people.bodies import PEOPLE, load_person, select_only  # noqa: E402
+from people import bodies, figures  # noqa: E402
+from people.bodies import select_only  # noqa: E402
 from people.clips import CLIPS, FPS, add_clips  # noqa: E402
 
 MOMENTS = 8
@@ -41,7 +44,7 @@ def draw_clips(armature, folder):
     camera.data.lens = 34  # wide enough for a jump
     scene.camera = camera
     scene.render.engine = "BLENDER_WORKBENCH"
-    scene.display.shading.color_type = "TEXTURE"
+    scene.display.shading.color_type = "TEXTURE" if bpy.data.images else "MATERIAL"
     scene.render.film_transparent = True
     scene.render.resolution_x, scene.render.resolution_y = 240, 440
     tracks = armature.animation_data.nla_tracks
@@ -87,14 +90,15 @@ def save(pixels, path):
 
 
 def main():
-    out, *rest = sys.argv[sys.argv.index("--") + 1:]
-    pictures, names = os.path.abspath(rest[0]) if rest and rest[0] else None, rest[1:] or list(PEOPLE)  # Blender has its own idea of "here"
+    kind, out, *rest = sys.argv[sys.argv.index("--") + 1:]
+    people = {"simple": figures, "mixamo": bodies}[kind]
+    pictures, names = os.path.abspath(rest[0]) if rest and rest[0] else None, rest[1:] or list(people.PEOPLE)  # Blender has its own idea of "here"
     os.makedirs(out, exist_ok=True)
     for name in names:
         bpy.ops.wm.read_factory_settings(use_empty=True)
         bpy.context.scene.render.fps = FPS
-        armature, body = load_person(name)
-        add_clips(armature)
+        armature, body = people.load_person(name)
+        add_clips(armature, people.hands(armature) if people is figures else None)
         if pictures:
             draw_clips(armature, f"{pictures}/{name}")
         path = f"{out}/{name}.glb"

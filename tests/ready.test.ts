@@ -1,9 +1,9 @@
-/** The people get in whichever way somebody puts them there, see tools/ready. */
+/** People of your own get in whichever way you put them there, see tools/ready. */
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { peopleDir } from "../packages/server/src/config.ts";
+import { ownPeopleDir } from "../packages/server/src/config.ts";
 import { PEOPLE, bringInPeople } from "../tools/ready/people.mjs";
 
 /** Holds you.glb from 2020, and all it says is "you". */
@@ -24,7 +24,7 @@ beforeEach(() => {
 });
 afterEach(() => rmSync(project, { recursive: true }));
 
-it("says so when nobody is there", () => {
+it("does nothing when there are none", () => {
   expect(bringInPeople(project)).toBe(false);
   expect(existsSync(join(project, PEOPLE))).toBe(false);
 });
@@ -51,5 +51,5 @@ it("takes newer ones from a new zip", () => {
 });
 
 it("puts them where the office looks", () => {
-  expect(basename(peopleDir)).toBe(PEOPLE);
+  expect(basename(ownPeopleDir)).toBe(PEOPLE);
 });
